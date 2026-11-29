@@ -1397,4 +1397,44 @@ class MtxTrigTest {
             assertTrue(Double.isNaN(MtxTrig.tanPi(Double.NEGATIVE_INFINITY)));
         }
     }
+
+    @Nested
+    class CardinalSinPiTests {
+
+        @Test
+        void testSincPi_zeroAndSmallInputs() {
+            assertEquals(1.0, MtxTrig.sincPi(0.0), 0.0);
+            assertEquals(1.0, MtxTrig.sincPi(-0.0), 0.0);
+            for (double x : new double[]{Double.MIN_VALUE, -Double.MIN_VALUE, 1e-12, -1e-12, 1e-4, -1e-4}) {
+                double piX = Math.PI * x;
+                double expected = x == Double.MIN_VALUE || x == -Double.MIN_VALUE
+                        ? 1.0
+                        : StrictMath.sin(piX) / piX;
+                assertEquals(expected, MtxTrig.sincPi(x), TOLERANCE, "sincPi(" + x + ")");
+            }
+        }
+
+        @Test
+        void testSincPi_knownAndLargeInputs() {
+            for (double x : new double[]{0.25, 0.5, 0.75, 1.25, -0.25, -0.75}) {
+                double piX = Math.PI * x;
+                assertEquals(StrictMath.sin(piX) / piX, MtxTrig.sincPi(x), TOLERANCE,
+                        "sincPi(" + x + ")");
+            }
+            assertEquals(0.0, MtxTrig.sincPi(1.0), 0.0);
+            assertEquals(0.0, MtxTrig.sincPi(-1.0), 0.0);
+
+            double largeFraction = Math.scalb(1.0, 40) + 0.25;
+            double expectedLarge = StrictMath.sqrt(0.5) / (Math.PI * largeFraction);
+            assertEquals(expectedLarge, MtxTrig.sincPi(largeFraction), 1e-28);
+            assertEquals(0.0, MtxTrig.sincPi(Double.MAX_VALUE), 0.0);
+        }
+
+        @Test
+        void testSincPi_nonFiniteInputs() {
+            assertTrue(Double.isNaN(MtxTrig.sincPi(Double.NaN)));
+            assertTrue(Double.isNaN(MtxTrig.sincPi(Double.POSITIVE_INFINITY)));
+            assertTrue(Double.isNaN(MtxTrig.sincPi(Double.NEGATIVE_INFINITY)));
+        }
+    }
 }
