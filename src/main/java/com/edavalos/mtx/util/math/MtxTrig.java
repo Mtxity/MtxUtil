@@ -676,6 +676,29 @@ public final class MtxTrig {
         return sinPi(x) / cosPi(x);
     }
 
+    /**
+     * Returns the normalized sinc function, {@code sin(π * x) / (π * x)},
+     * with {@code sincPi(0) = 1}. A Taylor expansion avoids loss of precision near zero.
+     */
+    public static double sincPi(double x) {
+        if (x == 0.0) {
+            return 1.0;
+        }
+        if (!Double.isFinite(x)) {
+            return Double.NaN;
+        }
+
+        if (MtxMath.abs(x) < 0.01) {
+            double piX = MtxMath.PI * x;
+            double piXSquared = piX * piX;
+            return 1.0 + piXSquared * (-1.0 / 6.0 + piXSquared * (1.0 / 120.0
+                    + piXSquared * (-1.0 / 5040.0 + piXSquared * (1.0 / 362880.0
+                    - piXSquared / 39916800.0))));
+        }
+
+        return (sinPi(x) / x) / MtxMath.PI;
+    }
+
     public static class MtxStrictTrig {
         private static final double S1  = -0x1.5555555555549p-3;
         private static final double S2  =  0x1.111111110f8a6p-7;
