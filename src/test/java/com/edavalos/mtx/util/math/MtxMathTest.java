@@ -1892,6 +1892,18 @@ public class MtxMathTest {
         }
     }
 
+    @Test
+    void testCoscPi_zeroAndSmallInputs() {
+        assertTrue(MtxMath.cardinalCosinePi(Double.MIN_VALUE) > 0.0);
+        assertTrue(MtxMath.cardinalCosinePi(-Double.MIN_VALUE) < 0.0);
+        for (double x : new double[]{1e-12, -1e-12, 1e-4, -1e-4}) {
+            double piX = Math.PI * x;
+            double halfSine = StrictMath.sin(piX / 2.0);
+            double expected = 2.0 * halfSine * halfSine / piX;
+            assertEquals(expected, MtxMath.cardinalCosinePi(x), 1e-15);
+        }
+    }
+
     @Nested
     class PythagoreanTheoremTests {
         private static final double DELTA = 0.001;

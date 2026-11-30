@@ -1437,4 +1437,46 @@ class MtxTrigTest {
             assertTrue(Double.isNaN(MtxTrig.sincPi(Double.NEGATIVE_INFINITY)));
         }
     }
+
+    @Nested
+    class CardinalCosPiTests {
+
+        @Test
+        void testCoscPi_zeroAndSmallInputs() {
+            assertSameBits(0.0, MtxTrig.coscPi(0.0));
+            assertSameBits(-0.0, MtxTrig.coscPi(-0.0));
+            assertTrue(MtxTrig.coscPi(Double.MIN_VALUE) > 0.0);
+            assertTrue(MtxTrig.coscPi(-Double.MIN_VALUE) < 0.0);
+            for (double x : new double[]{1e-12, -1e-12, 1e-4, -1e-4}) {
+                double piX = Math.PI * x;
+                double halfSine = StrictMath.sin(piX / 2.0);
+                double expected = 2.0 * halfSine * halfSine / piX;
+                assertEquals(expected, MtxTrig.coscPi(x), 1e-15, "coscPi(" + x + ")");
+            }
+        }
+
+        @Test
+        void testCoscPi_knownAndLargeInputs() {
+            for (double x : new double[]{0.25, 0.5, 0.75, 1.25, -0.25, -0.75}) {
+                double piX = Math.PI * x;
+                assertEquals((1.0 - StrictMath.cos(piX)) / piX, MtxTrig.coscPi(x), TOLERANCE,
+                        "coscPi(" + x + ")");
+            }
+            assertEquals(2.0 / Math.PI, MtxTrig.coscPi(1.0), TOLERANCE);
+            assertEquals(-2.0 / Math.PI, MtxTrig.coscPi(-1.0), TOLERANCE);
+            assertEquals(0.0, MtxTrig.coscPi(2.0), 0.0);
+
+            double largeFraction = Math.scalb(1.0, 40) + 0.25;
+            double expectedLarge = (1.0 - StrictMath.sqrt(0.5)) / (Math.PI * largeFraction);
+            assertEquals(expectedLarge, MtxTrig.coscPi(largeFraction), 1e-28);
+            assertEquals(0.0, MtxTrig.coscPi(Double.MAX_VALUE), 0.0);
+        }
+
+        @Test
+        void testCoscPi_nonFiniteInputs() {
+            assertTrue(Double.isNaN(MtxTrig.coscPi(Double.NaN)));
+            assertTrue(Double.isNaN(MtxTrig.coscPi(Double.POSITIVE_INFINITY)));
+            assertTrue(Double.isNaN(MtxTrig.coscPi(Double.NEGATIVE_INFINITY)));
+        }
+    }
 }
