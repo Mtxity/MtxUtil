@@ -699,6 +699,29 @@ public final class MtxTrig {
         return (sinPi(x) / x) / MtxMath.PI;
     }
 
+    /**
+     * Returns the normalized cosc function, {@code (1 - cos(π * x)) / (π * x)},
+     * with {@code coscPi(0) = 0}. A Taylor expansion avoids cancellation near zero.
+     */
+    public static double coscPi(double x) {
+        if (x == 0.0) {
+            return x;
+        }
+        if (!MtxMath.isFinite(x)) {
+            return Double.NaN;
+        }
+
+        if (MtxMath.abs(x) < 0.1) {
+            double piX = MtxMath.PI * x;
+            double piXSquared = piX * piX;
+            return piX * (0.5 + piXSquared * (-1.0 / 24.0 + piXSquared * (1.0 / 720.0
+                    + piXSquared * (-1.0 / 40320.0 + piXSquared * (1.0 / 3628800.0
+                    + piXSquared * (-1.0 / 479001600.0 + piXSquared / 87178291200.0))))));
+        }
+
+        return ((1.0 - cosPi(x)) / x) / MtxMath.PI;
+    }
+
     public static class MtxStrictTrig {
         private static final double S1  = -0x1.5555555555549p-3;
         private static final double S2  =  0x1.111111110f8a6p-7;

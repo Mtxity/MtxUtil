@@ -945,6 +945,10 @@ public final class MtxMath {
         return round(value * factor) / factor;
     }
 
+    public static double cardinalCosinePi(double x) {
+        return MtxTrig.coscPi(x);
+    }
+
     public static double pythagoreanTheorem(double a, double b) {
         return sqrt(a * a + b * b);
     }
