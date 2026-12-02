@@ -962,6 +962,10 @@ public final class MtxMath {
         return MtxTrig.coscPi(x);
     }
 
+    public static double versinePi(double x) {
+        return (x * cardinalCosinePi(x)) * PI;
+    }
+
     public static double pythagoreanTheorem(double a, double b) {
         return sqrt(a * a + b * b);
     }
