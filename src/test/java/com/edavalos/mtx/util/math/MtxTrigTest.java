@@ -1479,4 +1479,51 @@ class MtxTrigTest {
             assertTrue(Double.isNaN(MtxTrig.coscPi(Double.NEGATIVE_INFINITY)));
         }
     }
+
+    @Nested
+    class CardinalTanPiTests {
+
+        @Test
+        void testTancPi_zeroAndSmallInputs() {
+            assertEquals(1.0, MtxTrig.tancPi(0.0), 0.0);
+            assertEquals(1.0, MtxTrig.tancPi(-0.0), 0.0);
+            for (double x : new double[]{Double.MIN_VALUE, -Double.MIN_VALUE, 1e-12, -1e-12, 1e-4, -1e-4}) {
+                double piX = Math.PI * x;
+                double expected = x == Double.MIN_VALUE || x == -Double.MIN_VALUE
+                        ? 1.0
+                        : StrictMath.tan(piX) / piX;
+                assertEquals(expected, MtxTrig.tancPi(x), TOLERANCE, "tancPi(" + x + ")");
+            }
+        }
+
+        @Test
+        void testTancPi_knownAndLargeInputs() {
+            for (double x : new double[]{0.125, 0.25, 0.75, 1.25, -0.25, -0.75}) {
+                double piX = Math.PI * x;
+                assertEquals(StrictMath.tan(piX) / piX, MtxTrig.tancPi(x), TOLERANCE,
+                        "tancPi(" + x + ")");
+            }
+            assertEquals(0.0, MtxTrig.tancPi(1.0), 0.0);
+            assertEquals(0.0, MtxTrig.tancPi(-1.0), 0.0);
+
+            double largeFraction = Math.scalb(1.0, 40) + 0.25;
+            assertEquals(1.0 / (Math.PI * largeFraction), MtxTrig.tancPi(largeFraction), 1e-28);
+            assertEquals(0.0, MtxTrig.tancPi(Double.MAX_VALUE), 0.0);
+        }
+
+        @Test
+        void testTancPi_halfIntegerPoles() {
+            assertEquals(Double.POSITIVE_INFINITY, MtxTrig.tancPi(0.5), 0.0);
+            assertEquals(Double.POSITIVE_INFINITY, MtxTrig.tancPi(-0.5), 0.0);
+            assertEquals(Double.NEGATIVE_INFINITY, MtxTrig.tancPi(1.5), 0.0);
+            assertEquals(Double.NEGATIVE_INFINITY, MtxTrig.tancPi(-1.5), 0.0);
+        }
+
+        @Test
+        void testTancPi_nonFiniteInputs() {
+            assertTrue(Double.isNaN(MtxTrig.tancPi(Double.NaN)));
+            assertTrue(Double.isNaN(MtxTrig.tancPi(Double.POSITIVE_INFINITY)));
+            assertTrue(Double.isNaN(MtxTrig.tancPi(Double.NEGATIVE_INFINITY)));
+        }
+    }
 }
