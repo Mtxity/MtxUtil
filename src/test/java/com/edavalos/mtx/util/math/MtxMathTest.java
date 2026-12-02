@@ -1807,6 +1807,41 @@ public class MtxMathTest {
     }
 
     @Nested
+    class LanczosTests {
+
+        @Test
+        void testLanczos_centerAndInteriorWeights() {
+            assertEquals(1.0, MtxMath.lanczos(0.0, 3), 0.0);
+            for (double x : new double[]{0.25, 0.5, -0.5, 1.25}) {
+                double piX = Math.PI * x;
+                double scaledPiX = Math.PI * x / 3.0;
+                double expected = (StrictMath.sin(piX) / piX) * (StrictMath.sin(scaledPiX) / scaledPiX);
+                assertEquals(expected, MtxMath.lanczos(x, 3), 1e-15, "lanczos(" + x + ", 3)");
+            }
+        }
+
+        @Test
+        void testLanczos_isZeroAtAndOutsideSupport() {
+            assertEquals(0.0, MtxMath.lanczos(3.0, 3), 0.0);
+            assertEquals(0.0, MtxMath.lanczos(-3.0, 3), 0.0);
+            assertEquals(0.0, MtxMath.lanczos(3.5, 3), 0.0);
+            assertEquals(0.0, MtxMath.lanczos(Double.POSITIVE_INFINITY, 3), 0.0);
+            assertEquals(0.0, MtxMath.lanczos(Double.NEGATIVE_INFINITY, 3), 0.0);
+        }
+
+        @Test
+        void testLanczos_requiresPositiveRadius() {
+            assertThrows(IllegalArgumentException.class, () -> MtxMath.lanczos(0.5, 0));
+            assertThrows(IllegalArgumentException.class, () -> MtxMath.lanczos(0.5, -1));
+        }
+
+        @Test
+        void testLanczos_nanInputReturnsNan() {
+            assertTrue(Double.isNaN(MtxMath.lanczos(Double.NaN, 3)));
+        }
+    }
+
+    @Nested
     class SieveOfEratosthenesTests {
 
         @Test
