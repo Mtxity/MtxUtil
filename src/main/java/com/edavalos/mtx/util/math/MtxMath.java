@@ -904,6 +904,19 @@ public final class MtxMath {
         return a + (b - a) * t;
     }
 
+    public static double lanczos(double x, int radius) {
+        if (radius <= 0) {
+            throw new IllegalArgumentException("Lanczos radius must be positive.");
+        }
+        if (Double.isNaN(x)) {
+            return Double.NaN;
+        }
+        if (abs(x) >= radius) {
+            return 0.0;
+        }
+        return MtxTrig.sincPi(x) * MtxTrig.sincPi(x / radius);
+    }
+
     public static int[] sieveOfEratosthenes(int limit) {
         if (limit < 2) {
             return new int[0];
