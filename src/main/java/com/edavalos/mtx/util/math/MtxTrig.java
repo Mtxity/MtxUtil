@@ -722,6 +722,29 @@ public final class MtxTrig {
         return ((1.0 - cosPi(x)) / x) / MtxMath.PI;
     }
 
+    /**
+     * Returns the normalized tangent cardinal function {@code tan(π * x) / (π * x)},
+     * with {@code tancPi(0) = 1}. A Taylor expansion avoids loss of precision near zero.
+     */
+    public static double tancPi(double x) {
+        if (x == 0.0) {
+            return 1.0;
+        }
+        if (!Double.isFinite(x)) {
+            return Double.NaN;
+        }
+
+        if (MtxMath.abs(x) < 0.01) {
+            double piX = MtxMath.PI * x;
+            double piXSquared = piX * piX;
+            return 1.0 + piXSquared * (1.0 / 3.0 + piXSquared * (2.0 / 15.0
+                    + piXSquared * (17.0 / 315.0 + piXSquared * (62.0 / 2835.0
+                    + piXSquared * 1382.0 / 155925.0))));
+        }
+
+        return (tanPi(x) / x) / MtxMath.PI;
+    }
+
     public static class MtxStrictTrig {
         private static final double S1  = -0x1.5555555555549p-3;
         private static final double S2  =  0x1.111111110f8a6p-7;
