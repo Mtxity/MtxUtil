@@ -1939,6 +1939,36 @@ public class MtxMathTest {
         }
     }
 
+    @Test
+    void testVersinePi_usesStableCoscPiForSmallAngles() {
+        assertEquals(0.0, MtxMath.versinePi(0.0), 0.0);
+        assertEquals(0.0, MtxMath.versinePi(-0.0), 0.0);
+        for (double x : new double[]{1e-12, -1e-12, 1e-8, -1e-8}) {
+            double halfSine = StrictMath.sin(Math.PI * x / 2.0);
+            assertEquals(2.0 * halfSine * halfSine, MtxMath.versinePi(x), 1e-30);
+        }
+    }
+
+    @Test
+    void testVersinePi_knownValuesAndNearEvenInteger() {
+        assertEquals(1.0, MtxMath.versinePi(0.5), 1e-15);
+        assertEquals(2.0, MtxMath.versinePi(1.0), 1e-15);
+        assertEquals(1.0, MtxMath.versinePi(-0.5), 1e-15);
+        assertEquals(2.0, MtxMath.versinePi(-1.0), 1e-15);
+        assertEquals(0.0, MtxMath.versinePi(2.0), 0.0);
+
+        double nearEvenInteger = 2.0 + 1e-8;
+        double halfSine = StrictMath.sin(Math.PI * (nearEvenInteger - 2.0) / 2.0);
+        assertEquals(2.0 * halfSine * halfSine, MtxMath.versinePi(nearEvenInteger), 1e-30);
+    }
+
+    @Test
+    void testVersinePi_nonFiniteInputsReturnNaN() {
+        assertTrue(Double.isNaN(MtxMath.versinePi(Double.NaN)));
+        assertTrue(Double.isNaN(MtxMath.versinePi(Double.POSITIVE_INFINITY)));
+        assertTrue(Double.isNaN(MtxMath.versinePi(Double.NEGATIVE_INFINITY)));
+    }
+
     @Nested
     class PythagoreanTheoremTests {
         private static final double DELTA = 0.001;
