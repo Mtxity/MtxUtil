@@ -719,7 +719,8 @@ public final class MtxTrig {
                     + piXSquared * (-1.0 / 479001600.0 + piXSquared / 87178291200.0))))));
         }
 
-        return ((1.0 - cosPi(x)) / x) / MtxMath.PI;
+        double halfSine = sinPi(x / 2.0);
+        return ((2.0 * halfSine * halfSine) / x) / MtxMath.PI;
     }
 
     /**
