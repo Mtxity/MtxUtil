@@ -746,6 +746,16 @@ public final class MtxTrig {
         return (tanPi(x) / x) / MtxMath.PI;
     }
 
+    /**
+     * Returns the signed angle from vector {@code (ax, ay)} to vector {@code (bx, by)}, in radians.
+     * The result is in the range [-π, π].
+     */
+    public static double angleBetweenVectors(double ax, double ay, double bx, double by) {
+        double cross = ax * by - ay * bx;
+        double dot = ax * bx + ay * by;
+        return atan(cross, dot);
+    }
+
     public static class MtxStrictTrig {
         private static final double S1  = -0x1.5555555555549p-3;
         private static final double S2  =  0x1.111111110f8a6p-7;
