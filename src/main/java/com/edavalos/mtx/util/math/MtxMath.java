@@ -1392,6 +1392,29 @@ public final class MtxMath {
         return abs(d) <= Double.MAX_VALUE;
     }
 
+    public static double erf(double x) {
+        if (Double.isNaN(x)) {
+            return Double.NaN;
+        }
+        if (x == 0.0) {
+            return x;
+        }
+        if (x == Double.POSITIVE_INFINITY) {
+            return 1.0;
+        }
+        if (x == Double.NEGATIVE_INFINITY) {
+            return -1.0;
+        }
+
+        double magnitude = abs(x);
+        if (magnitude < 1e-150) {
+            return x * (2.0 / sqrt(PI));
+        }
+        double squared = magnitude * magnitude;
+        double result = squared < 1.5 ? erfLowerGamma(squared) : 1.0 - erfcUpperGamma(squared);
+        return x < 0.0 ? -result : result;
+    }
+
     public static double normalCdf(double z) {
         if (Double.isNaN(z)) {
             return Double.NaN;
