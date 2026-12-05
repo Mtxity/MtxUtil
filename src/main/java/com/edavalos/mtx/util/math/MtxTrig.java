@@ -756,6 +756,14 @@ public final class MtxTrig {
         return atan(cross, dot);
     }
 
+    /**
+     * Returns the angle of the line segment from {@code (x1, y1)} to {@code (x2, y2)}, in radians.
+     * The result is in the range [-π, π].
+     */
+    public static double angleOfLine(double x1, double y1, double x2, double y2) {
+        return atan(y2 - y1, x2 - x1);
+    }
+
     public static class MtxStrictTrig {
         private static final double S1  = -0x1.5555555555549p-3;
         private static final double S2  =  0x1.111111110f8a6p-7;
