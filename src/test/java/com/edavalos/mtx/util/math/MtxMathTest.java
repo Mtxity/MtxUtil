@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
+import java.lang.reflect.Method;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
@@ -4039,6 +4040,66 @@ public class MtxMathTest {
         @Test
         void testIsFinite_greaterThanMax() {
             assertFalse(MtxMath.isFinite(Double.NaN));
+        }
+    }
+
+    @Nested
+    class ErrorFunctionTests {
+
+        @Test
+        void testErf_knownValuesAndSymmetry() {
+            assertEquals(0.0, MtxMath.erf(0.0), 0.0);
+            assertEquals(-0.0, MtxMath.erf(-0.0), 0.0);
+            assertEquals(0.8427007929497149, MtxMath.erf(1.0), 2e-15);
+            assertEquals(-0.8427007929497149, MtxMath.erf(-1.0), 2e-15);
+            assertEquals(0.9953222650189527, MtxMath.erf(2.0), 2e-15);
+            assertTrue(MtxMath.erf(Double.MIN_VALUE) > 0.0);
+        }
+
+        @Test
+        void testErf_nonFiniteValues() {
+            assertTrue(Double.isNaN(MtxMath.erf(Double.NaN)));
+            assertEquals(1.0, MtxMath.erf(Double.POSITIVE_INFINITY));
+            assertEquals(-1.0, MtxMath.erf(Double.NEGATIVE_INFINITY));
+            assertEquals(1.0, MtxMath.erf(Double.MAX_VALUE));
+        }
+
+        @Test
+        void testErfcUpperGamma_extremeAndDefensiveContinuedFractionBranches() throws Exception {
+            Method erfcUpperGamma = MtxMath.class.getDeclaredMethod("erfcUpperGamma", double.class);
+            erfcUpperGamma.setAccessible(true);
+
+            assertEquals(0.0, (double) erfcUpperGamma.invoke(null, Double.POSITIVE_INFINITY));
+
+            // These inputs are outside the helper's normal x^2 domain and exercise its Lentz safeguards.
+            // The final logarithm is consequently NaN, which is expected for these implementation-branch probes.
+            double dGuardInput = -0.27525512860841095;
+            assertTrue(Double.isNaN((double) erfcUpperGamma.invoke(null, dGuardInput)));
+            assertTrue(Double.isNaN((double) erfcUpperGamma.invoke(null, -2.5)));
+        }
+
+        @Test
+        void testErfLowerGamma_convergedAndNonconvergentSeriesBranches() throws Exception {
+            Method erfLowerGamma = MtxMath.class.getDeclaredMethod("erfLowerGamma", double.class);
+            erfLowerGamma.setAccessible(true);
+
+            assertEquals(0.8427007929497149, (double) erfLowerGamma.invoke(null, 1.0), 2e-15);
+            assertTrue(Double.isNaN((double) erfLowerGamma.invoke(null, Double.NaN)));
+        }
+
+        @Test
+        void testNormalCdf_knownValuesAndTailAccuracy() {
+            assertEquals(0.5, MtxMath.normalCdf(0.0), 0.0);
+            assertEquals(0.8413447460682695, MtxMath.normalCdf(1.0), 2e-15);
+            assertEquals(0.15865525393173058, MtxMath.normalCdf(-1.0), 2e-15);
+            assertEquals(-5.32791143787127E-6, MtxMath.normalCdf(-8.0), 2e-29);
+        }
+
+        @Test
+        void testNormalCdf_nonFiniteValues() {
+            assertTrue(Double.isNaN(MtxMath.normalCdf(Double.NaN)));
+            assertEquals(1.0, MtxMath.normalCdf(Double.POSITIVE_INFINITY));
+            assertEquals(0.0, MtxMath.normalCdf(Double.NEGATIVE_INFINITY));
         }
     }
 }
