@@ -1392,6 +1392,22 @@ public final class MtxMath {
         return abs(d) <= Double.MAX_VALUE;
     }
 
+    public static double normalCdf(double z) {
+        if (Double.isNaN(z)) {
+            return Double.NaN;
+        }
+        if (z == Double.POSITIVE_INFINITY) {
+            return 1.0;
+        }
+        if (z == Double.NEGATIVE_INFINITY) {
+            return 0.0;
+        }
+
+        double scaled = abs(z) / sqrt(2.0);
+        double tail = 0.5 * erfcPositive(scaled);
+        return z < 0.0 ? tail : 1.0 - tail;
+    }
+
     private static double erfcPositive(double x) {
         if (x == 0.0) {
             return 1.0;
