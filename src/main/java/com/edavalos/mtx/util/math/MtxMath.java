@@ -1391,4 +1391,37 @@ public final class MtxMath {
     public static boolean isFinite(double d) {
         return abs(d) <= Double.MAX_VALUE;
     }
+
+    private static double erfcUpperGamma(double squared) {
+        if (Double.isInfinite(squared)) {
+            return 0.0;
+        }
+
+        // Continued fraction for Q(1/2, x^2), evaluated with Lentz's method.
+        final double tiny = 1e-300;
+        double b = squared + 0.5;
+        double c = 1.0 / tiny;
+        double d = 1.0 / b;
+        double fraction = d;
+        for (int i = 1; i < 1000; i++) {
+            double a = -i * (i - 0.5);
+            b += 2.0;
+            d = a * d + b;
+            if (abs(d) < tiny) {
+                d = tiny;
+            }
+            c = b + a / c;
+            if (abs(c) < tiny) {
+                c = tiny;
+            }
+            d = 1.0 / d;
+            double delta = d * c;
+            fraction *= delta;
+            if (abs(delta - 1.0) < 1e-15) {
+                break;
+            }
+        }
+
+        return exp(-squared + 0.5 * ln(squared) - 0.5 * ln(PI)) * fraction;
+    }
 }
