@@ -1408,6 +1408,20 @@ public final class MtxMath {
         return z < 0.0 ? tail : 1.0 - tail;
     }
 
+    private static double erfLowerGamma(double squared) {
+        // P(1/2, x^2) = exp(-x^2) * 2|x|/sqrt(pi) * sum.
+        double term = 1.0;
+        double sum = 1.0;
+        for (int n = 1; n < 1000; n++) {
+            term *= squared / (n + 0.5);
+            sum += term;
+            if (term <= sum * 1e-16) {
+                break;
+            }
+        }
+        return exp(-squared) * (2.0 * sqrt(squared) / sqrt(PI)) * sum;
+    }
+
     private static double erfcPositive(double x) {
         if (x == 0.0) {
             return 1.0;
