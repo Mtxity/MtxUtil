@@ -1392,6 +1392,13 @@ public final class MtxMath {
         return abs(d) <= Double.MAX_VALUE;
     }
 
+    private static double erfcPositive(double x) {
+        if (x == 0.0) {
+            return 1.0;
+        }
+        return erfcUpperGamma(x * x);
+    }
+
     private static double erfcUpperGamma(double squared) {
         if (Double.isInfinite(squared)) {
             return 0.0;
