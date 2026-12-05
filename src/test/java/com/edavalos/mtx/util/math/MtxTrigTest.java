@@ -1526,4 +1526,31 @@ class MtxTrigTest {
             assertTrue(Double.isNaN(MtxTrig.tancPi(Double.NEGATIVE_INFINITY)));
         }
     }
+
+    @Nested
+    class AngleGeometryTests {
+
+        @Test
+        void testAngleBetweenVectors_signedAnglesAndQuadrants() {
+            assertEquals(Math.PI / 2.0, MtxTrig.angleBetweenVectors(1.0, 0.0, 0.0, 1.0), TOLERANCE);
+            assertEquals(-Math.PI / 2.0, MtxTrig.angleBetweenVectors(1.0, 0.0, 0.0, -1.0), TOLERANCE);
+            assertEquals(Math.PI, MtxTrig.angleBetweenVectors(1.0, 0.0, -1.0, 0.0), TOLERANCE);
+            assertEquals(-Math.PI / 4.0, MtxTrig.angleBetweenVectors(1.0, 1.0, 1.0, 0.0), TOLERANCE);
+        }
+
+        @Test
+        void testAngleBetweenVectors_sameAndZeroVectors() {
+            assertEquals(0.0, MtxTrig.angleBetweenVectors(2.0, 3.0, 2.0, 3.0), TOLERANCE);
+            assertEquals(0.0, MtxTrig.angleBetweenVectors(0.0, 0.0, 1.0, 0.0), TOLERANCE);
+        }
+
+        @Test
+        void testAngleOfLine_allDirectionsAndCoincidentPoints() {
+            assertEquals(0.0, MtxTrig.angleOfLine(0.0, 0.0, 1.0, 0.0), TOLERANCE);
+            assertEquals(Math.PI / 2.0, MtxTrig.angleOfLine(0.0, 0.0, 0.0, 1.0), TOLERANCE);
+            assertEquals(Math.PI, MtxTrig.angleOfLine(0.0, 0.0, -1.0, 0.0), TOLERANCE);
+            assertEquals(-Math.PI / 4.0, MtxTrig.angleOfLine(1.0, 1.0, 2.0, 0.0), TOLERANCE);
+            assertEquals(0.0, MtxTrig.angleOfLine(2.0, 3.0, 2.0, 3.0), TOLERANCE);
+        }
+    }
 }
