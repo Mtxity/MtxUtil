@@ -1007,6 +1007,18 @@ public final class MtxMath {
                (MtxTrig.cos(latitude1) * MtxTrig.cos(latitude2) * power(sinHalfLongitudeDifference, 2));
     }
 
+    public static double sphericalDistance(
+            double latitude1,
+            double longitude1,
+            double latitude2,
+            double longitude2,
+            double radius
+    ) {
+        double haversine = clamp(haversine(latitude1, longitude1, latitude2, longitude2), 0.0, 1.0);
+        double centralAngle = 2.0 * MtxTrig.atan2(sqrt(haversine), sqrt(1.0 - haversine));
+        return radius * centralAngle;
+    }
+
     public static int highOrderBit(double x) {
         long transducer = Double.doubleToRawLongBits(x);
         return (int) (transducer >> 32);
