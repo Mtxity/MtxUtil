@@ -2342,6 +2342,31 @@ public class MtxMathTest {
     }
 
     @Nested
+    class HaversineTests {
+        private static final double EPSILON = 1e-15;
+
+        @Test
+        void testHaversine_sameCoordinatesIsZero() {
+            assertEquals(0.0, MtxMath.haversine(0.5, -1.0, 0.5, -1.0), EPSILON);
+        }
+
+        @Test
+        void testHaversine_knownCoordinateDifferences() {
+            assertEquals(0.5, MtxMath.haversine(0.0, 0.0, 0.0, Math.PI / 2.0), EPSILON);
+            assertEquals(1.0, MtxMath.haversine(0.0, 0.0, 0.0, Math.PI), EPSILON);
+            assertEquals(0.5, MtxMath.haversine(0.0, 0.0, Math.PI / 2.0, 0.0), EPSILON);
+        }
+
+        @Test
+        void testHaversine_isSymmetric() {
+            double forward = MtxMath.haversine(-0.7, 1.2, 0.9, -2.1);
+            double reverse = MtxMath.haversine(0.9, -2.1, -0.7, 1.2);
+
+            assertEquals(forward, reverse, EPSILON);
+        }
+    }
+
+    @Nested
     class OrderBitTests {
 
         @Test
