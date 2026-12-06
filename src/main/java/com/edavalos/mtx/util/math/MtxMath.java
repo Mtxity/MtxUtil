@@ -1000,6 +1000,13 @@ public final class MtxMath {
         return hypotenuse(dx, dy);
     }
 
+    public static double haversine(double latitude1, double longitude1, double latitude2, double longitude2) {
+        double sinHalfLatitudeDifference = MtxTrig.sin((latitude2 - latitude1) / 2.0);
+        double sinHalfLongitudeDifference = MtxTrig.sin((longitude2 - longitude1) / 2.0);
+        return (sinHalfLatitudeDifference * sinHalfLatitudeDifference) +
+               (MtxTrig.cos(latitude1) * MtxTrig.cos(latitude2) * power(sinHalfLongitudeDifference, 2));
+    }
+
     public static int highOrderBit(double x) {
         long transducer = Double.doubleToRawLongBits(x);
         return (int) (transducer >> 32);
