@@ -2367,6 +2367,35 @@ public class MtxMathTest {
     }
 
     @Nested
+    class SphericalDistanceTests {
+        private static final double EPSILON = 1e-12;
+
+        @Test
+        void testSphericalDistance_sameCoordinatesIsZero() {
+            assertEquals(0.0, MtxMath.sphericalDistance(0.5, -1.0, 0.5, -1.0, 6371.0), EPSILON);
+        }
+
+        @Test
+        void testSphericalDistance_quarterCircleAndAntipodalPoints() {
+            double radius = 2.0;
+            assertEquals(radius * Math.PI / 2.0,
+                    MtxMath.sphericalDistance(0.0, 0.0, 0.0, Math.PI / 2.0, radius), EPSILON);
+            assertEquals(radius * Math.PI,
+                    MtxMath.sphericalDistance(0.0, 0.0, 0.0, Math.PI, radius), EPSILON);
+        }
+
+        @Test
+        void testSphericalDistance_isSymmetricAndScalesWithRadius() {
+            double distance = MtxMath.sphericalDistance(-0.7, 1.2, 0.9, -2.1, 1.0);
+            double reverse = MtxMath.sphericalDistance(0.9, -2.1, -0.7, 1.2, 1.0);
+            double doubledRadius = MtxMath.sphericalDistance(-0.7, 1.2, 0.9, -2.1, 2.0);
+
+            assertEquals(distance, reverse, EPSILON);
+            assertEquals(2.0 * distance, doubledRadius, EPSILON);
+        }
+    }
+
+    @Nested
     class OrderBitTests {
 
         @Test
