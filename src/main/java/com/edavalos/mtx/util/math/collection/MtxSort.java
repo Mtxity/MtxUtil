@@ -6,6 +6,17 @@ public final class MtxSort {
     private MtxSort() { }
 
     /**
+     * Sorts an int array in ascending order.
+     */
+    public static void sort(int[] values) {
+        if (values == null || values.length == 0) {
+            return;
+        }
+
+        sort(values.length, new IntArrayAccess(values));
+    }
+
+    /**
      * Sorts an object array using the specified comparator.
      */
     public static <T> void sort(T[] values, Comparator<T> comparator) {
@@ -82,6 +93,53 @@ public final class MtxSort {
         void swapBuffers();
 
         void copyBackIfNecessary(int length);
+    }
+
+    /**
+     * int[] storage implementation.
+     */
+    private static final class IntArrayAccess implements ArrayAccess {
+
+        private int[] values;
+        private int[] buffer;
+
+        private int[] source;
+        private int[] destination;
+
+        IntArrayAccess(int[] values) {
+            this.values = values;
+        }
+
+        @Override
+        public void initializeBuffer(int length) {
+            buffer = new int[length];
+            source = values;
+            destination = buffer;
+        }
+
+        @Override
+        public int compareSource(int left, int right) {
+            return Integer.compare(source[left], source[right]);
+        }
+
+        @Override
+        public void copyFromSource(int sourceIndex, int destinationIndex) {
+            destination[destinationIndex] = source[sourceIndex];
+        }
+
+        @Override
+        public void swapBuffers() {
+            int[] temp = source;
+            source = destination;
+            destination = temp;
+        }
+
+        @Override
+        public void copyBackIfNecessary(int length) {
+            if (source != values) {
+                System.arraycopy(source, 0, values, 0, length);
+            }
+        }
     }
 
     /**
