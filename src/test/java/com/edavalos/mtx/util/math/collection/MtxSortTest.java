@@ -404,6 +404,44 @@ public class MtxSortTest {
     }
 
     // ---------------------------------------------------------
+    // Null argument tests
+    // ---------------------------------------------------------
+
+    @Test
+    void sortNullIntArrayDoesNotThrowException() {
+        assertDoesNotThrow(
+                () -> MtxSort.sort((int[]) null)
+        );
+    }
+
+    @Test
+    void sortNullDoubleArrayDoesNotThrowException() {
+        assertDoesNotThrow(
+                () -> MtxSort.sort((double[]) null)
+        );
+    }
+
+    @Test
+    void sortNullObjectArrayDoesNotThrowException() {
+        assertDoesNotThrow(
+                () -> MtxSort.sort(
+                        (String[]) null,
+                        Comparator.naturalOrder()
+                )
+        );
+    }
+
+    @Test
+    void sortWithNullComparatorDoesNotThrowException() {
+        assertDoesNotThrow(
+                () -> MtxSort.sort(
+                        new String[]{"B", "A"},
+                        null
+                )
+        );
+    }
+
+    // ---------------------------------------------------------
     // Random data helpers
     // ---------------------------------------------------------
 
