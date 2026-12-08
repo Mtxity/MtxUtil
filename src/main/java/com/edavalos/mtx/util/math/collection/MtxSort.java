@@ -1,8 +1,13 @@
 package com.edavalos.mtx.util.math.collection;
 
 import java.util.Comparator;
+import java.util.concurrent.ForkJoinPool;
+import java.util.concurrent.RecursiveAction;
 
 public final class MtxSort {
+    private static final int PARALLEL_THRESHOLD = 16_384;
+    private static final int TASK_THRESHOLD = 4;
+
     private MtxSort() { }
 
     /**
@@ -49,17 +54,60 @@ public final class MtxSort {
         // Allocate temporary storage
         access.initializeBuffer(length);
 
-        // Bottom-up MergeSort
+        boolean parallel = length >= PARALLEL_THRESHOLD;
         for (int width = 1; width < length; width = (width > length / 2) ? length : width * 2) {
-            for (int start = 0; start < length; start += 2 * width) {
-                int mid = Math.min(start + width, length);
-                int end = Math.min(start + 2 * width, length);
-                merge(access, start, mid, end);
+            long groupSize = 2L * width;
+            int groups = (int) ((length + groupSize - 1L) / groupSize);
+
+            if (parallel && groups > TASK_THRESHOLD) {
+                ForkJoinPool.commonPool().invoke(new MergeTask(access, width, 0, groups));
+
+            } else {
+                for (int group = 0; group < groups; group++) {
+                    mergeGroup(access, width, group, length);
+                }
             }
+
+            // All tasks have completed before buffers are swapped.
             access.swapBuffers();
         }
-
         access.copyBackIfNecessary(length);
+    }
+
+    /**
+     * Recursive ForkJoin task.
+     *
+     * Each task processes an independent set of merge groups.
+     */
+    private static final class MergeTask extends RecursiveAction {
+        private final ArrayAccess access;
+        private final int width;
+        private final int fromGroup;
+        private final int toGroup;
+
+        MergeTask(ArrayAccess access, int width, int fromGroup, int toGroup) {
+            this.access = access;
+            this.width = width;
+            this.fromGroup = fromGroup;
+            this.toGroup = toGroup;
+        }
+
+        @Override
+        protected void compute() {
+            int groups = toGroup - fromGroup;
+            if (groups <= TASK_THRESHOLD) {
+                int length = access.length();
+                for (int group = fromGroup; group < toGroup; group++) {
+                    mergeGroup(access, width, group, length);
+                }
+                return;
+            }
+
+            int middle = fromGroup + groups / 2;
+            MergeTask left  = new MergeTask(access, width, fromGroup, middle);
+            MergeTask right = new MergeTask(access, width, middle, toGroup);
+            invokeAll(left, right);
+        }
     }
 
     /**
@@ -89,11 +137,26 @@ public final class MtxSort {
     }
 
     /**
+     * Merges one pair of adjacent sorted ranges.
+     */
+    private static void mergeGroup(ArrayAccess access, int width, int group, int length) {
+        long startLong = (long) group * 2L * width;
+
+        int left =  (int) startLong;
+        int mid =   (int) Math.min(startLong + width, length);
+        int right = (int) Math.min(startLong + 2L * width, length);
+
+        merge(access, left, mid, right);
+    }
+
+    /**
      * Operations required by the shared sorting algorithm.
      *
      * Implementations provide type-specific storage and comparison.
      */
     private interface ArrayAccess {
+
+        int length();
 
         void initializeBuffer(int length);
 
@@ -119,6 +182,11 @@ public final class MtxSort {
 
         IntArrayAccess(int[] values) {
             this.values = values;
+        }
+
+        @Override
+        public int length() {
+            return values.length;
         }
 
         @Override
@@ -169,6 +237,11 @@ public final class MtxSort {
         }
 
         @Override
+        public int length() {
+            return values.length;
+        }
+
+        @Override
         public void initializeBuffer(int length) {
             buffer = new double[length];
             source = values;
@@ -203,8 +276,7 @@ public final class MtxSort {
     /**
      * Object array storage implementation.
      */
-    private static final class ObjectArrayAccess<T>
-            implements ArrayAccess {
+    private static final class ObjectArrayAccess<T> implements ArrayAccess {
 
         private final T[] values;
         private final Comparator<T> comparator;
@@ -214,12 +286,14 @@ public final class MtxSort {
         private T[] source;
         private T[] destination;
 
-        ObjectArrayAccess(
-                T[] values,
-                Comparator<T> comparator) {
-
+        ObjectArrayAccess(T[] values, Comparator<T> comparator) {
             this.values = values;
             this.comparator = comparator;
+        }
+
+        @Override
+        public int length() {
+            return values.length;
         }
 
         @Override
