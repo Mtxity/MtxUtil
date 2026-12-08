@@ -2,6 +2,7 @@ package com.edavalos.mtx.util.math;
 
 import com.edavalos.mtx.util.list.MtxArrayList;
 import com.edavalos.mtx.util.list.MtxList;
+import com.edavalos.mtx.util.math.collection.MtxSort;
 
 import java.math.BigInteger;
 import java.util.*;
@@ -1049,8 +1050,7 @@ public final class MtxMath {
     }
 
     public static int frobeniusNumber(int[] values) {
-        // @TODO: Implement a sorting algorithm to use instead of this one
-        Arrays.sort(values);
+        MtxSort.sort(values);
         int gcd = values[0];
         for (int coin : values) {
             if (coin <= 0) {
