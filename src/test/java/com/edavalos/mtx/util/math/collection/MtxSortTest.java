@@ -320,6 +320,127 @@ public class MtxSortTest {
     }
 
     // ---------------------------------------------------------
+    // Parallel sorting tests
+    // ---------------------------------------------------------
+
+    @Test
+    void sortLargeIntArrayInParallel() {
+        int[] values = randomInts(PARALLEL_SIZE);
+        int[] expected = values.clone();
+
+        Arrays.sort(expected);
+        MtxSort.sort(values);
+
+        assertArrayEquals(expected, values);
+    }
+
+    @Test
+    void sortLargeDoubleArrayInParallel() {
+        double[] values = randomDoubles(PARALLEL_SIZE);
+        double[] expected = values.clone();
+
+        Arrays.sort(expected);
+        MtxSort.sort(values);
+
+        assertArrayEquals(expected, values);
+    }
+
+    @Test
+    void sortLargeObjectArrayInParallel() {
+        Integer[] values = randomIntegers(PARALLEL_SIZE);
+        Integer[] expected = values.clone();
+
+        Arrays.sort(expected);
+        MtxSort.sort(values, Comparator.naturalOrder());
+
+        assertArrayEquals(expected, values);
+    }
+
+    @Test
+    void parallelSortMaintainsStability() {
+        Item[] values = new Item[PARALLEL_SIZE];
+
+        // Reverse the original sequence.
+        for (int i = 0; i < values.length; i++) {
+            values[i] = new Item(
+                    i % 10,
+                    String.valueOf(values.length - i)
+            );
+        }
+
+        // Store original positions for stability verification.
+        Item[] original = values.clone();
+
+        MtxSort.sort(
+                values,
+                Comparator.comparingInt(item -> item.key)
+        );
+
+        for (int i = 1; i < values.length; i++) {
+            assertTrue(values[i - 1].key <= values[i].key);
+        }
+
+        // Verify relative order of equal keys.
+        for (int key = 0; key < 10; key++) {
+            int previousPosition = -1;
+
+            for (Item item : values) {
+                if (item.key == key) {
+                    int originalPosition = -1;
+
+                    for (int j = 0; j < original.length; j++) {
+                        if (original[j] == item) {
+                            originalPosition = j;
+                            break;
+                        }
+                    }
+
+                    assertTrue(originalPosition > previousPosition);
+
+                    previousPosition = originalPosition;
+                }
+            }
+        }
+    }
+
+    // ---------------------------------------------------------
+    // Random data helpers
+    // ---------------------------------------------------------
+
+    private static int[] randomInts(int size) {
+        Random random = new Random(12345);
+        int[] values = new int[size];
+
+        for (int i = 0; i < size; i++) {
+            values[i] = random.nextInt();
+        }
+
+        return values;
+    }
+
+    private static double[] randomDoubles(int size) {
+        Random random = new Random(12345);
+        double[] values = new double[size];
+
+        for (int i = 0; i < size; i++) {
+            values[i] = random.nextDouble() * 100_000 - 50_000;
+        }
+
+        return values;
+    }
+
+    private static Integer[] randomIntegers(int size) {
+        Random random = new Random(12345);
+        Integer[] values = new Integer[size];
+
+        for (int i = 0; i < size; i++) {
+            values[i] = random.nextInt();
+        }
+
+        return values;
+    }
+
+    // ---------------------------------------------------------
     // Test model
     // ---------------------------------------------------------
 
