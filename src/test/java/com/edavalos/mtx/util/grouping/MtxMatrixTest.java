@@ -115,8 +115,8 @@ public class MtxMatrixTest {
                     () -> mtxMatrix.getValueAt(1, -1)
             );
 
-            assertEquals(MtxMatrix.ERROR_NEGATIVE_IDX, negativeRowEx.getMessage());
-            assertEquals(MtxMatrix.ERROR_NEGATIVE_IDX, negativeColEx.getMessage());
+            assertEquals("Index -1 out of bounds for length 3", negativeRowEx.getMessage());
+            assertEquals("Index -1 out of bounds for length 3", negativeColEx.getMessage());
         }
 
         @Test
@@ -130,8 +130,8 @@ public class MtxMatrixTest {
                     () -> mtxMatrix.getValueAt(1, 3)
             );
 
-            assertEquals(MtxMatrix.ERROR_ROW_TOO_BIG, rowTooBig.getMessage());
-            assertEquals(MtxMatrix.ERROR_COL_TOO_BIG, colTooBig.getMessage());
+            assertEquals("Index 3 out of bounds for length 3", rowTooBig.getMessage());
+            assertEquals("Index 3 out of bounds for length 3", colTooBig.getMessage());
         }
     }
 
