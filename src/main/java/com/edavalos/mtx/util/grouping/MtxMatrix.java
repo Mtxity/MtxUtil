@@ -7,9 +7,7 @@ import java.util.HashMap;
 import java.util.regex.Pattern;
 
 public class MtxMatrix {
-    protected static final String ERROR_ROW_TOO_BIG = "This matrix does not have that many rows!";
-    protected static final String ERROR_COL_TOO_BIG = "This matrix does not have that many columns!";
-    protected static final String ERROR_NEGATIVE_IDX = "Cannot access a negative index!";
+    protected static final String ERROR_IDX_OOB = "Index %d out of bounds for length %d";
     protected static final String ERROR_DIFFERING_ROWS = "Cannot %s matrices with differing number of rows!";
     protected static final String ERROR_DIFFERING_COLS = "Cannot %s matrices with differing number of columns!";
     protected static final String ERROR_DIFFERING_ROWS_COLS = "The number of columns in the first matrix must be the " +
@@ -56,14 +54,11 @@ public class MtxMatrix {
     // ---------------------- Private Methods ----------------------
 
     private void validateIndices(int row, int column) {
-        if (row < 0 || column < 0) {
-            throw new IndexOutOfBoundsException(ERROR_NEGATIVE_IDX);
+        if (row < 0 || row >= this.rows) {
+            throw new IndexOutOfBoundsException(String.format(ERROR_IDX_OOB, row, this.rows));
         }
-        if (row >= this.rows) {
-            throw new IndexOutOfBoundsException(ERROR_ROW_TOO_BIG);
-        }
-        if (column >= this.cols) {
-            throw new IndexOutOfBoundsException(ERROR_COL_TOO_BIG);
+        if (column < 0 || column >= this.cols) {
+            throw new IndexOutOfBoundsException(String.format(ERROR_IDX_OOB, column, this.cols));
         }
     }
 
