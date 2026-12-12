@@ -14,7 +14,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Stack;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public final class MtxStringUtil {
@@ -439,27 +438,15 @@ public final class MtxStringUtil {
         }
     }
 
-    // Inspired by: https://stackoverflow.com/a/2282765
-    // @TODO: Make this more efficient
     public static String replaceLast(String fullStr, String toReplace, String replaceWith) {
         if (fullStr == null || toReplace == null || replaceWith == null) {
             return fullStr;
         }
-
-        Pattern pattern = Pattern.compile(toReplace);
-        Matcher matcher = pattern.matcher(fullStr);
-        if (!matcher.find()) {
+        int lastMatch = fullStr.lastIndexOf(toReplace);
+        if (lastMatch < 0) {
             return fullStr;
         }
-        int lastMatchStart=0;
-        do {
-            lastMatchStart=matcher.start();
-        } while (matcher.find());
-        matcher.find(lastMatchStart);
-        StringBuffer sb = new StringBuffer(fullStr.length());
-        matcher.appendReplacement(sb, replaceWith);
-        matcher.appendTail(sb);
-        return sb.toString();
+        return fullStr.substring(0, lastMatch) + replaceWith + fullStr.substring(lastMatch + toReplace.length());
     }
 
     /**
