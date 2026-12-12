@@ -6,7 +6,7 @@ import com.edavalos.mtx.util.string.MtxStringUtil;
 import java.util.HashMap;
 import java.util.regex.Pattern;
 
-public class MtxMatrix {
+public class MtxMatrix implements Cloneable {
     protected static final String ERROR_IDX_OOB = "Index %d out of bounds for length %d";
     protected static final String ERROR_DIFFERING_ROWS = "Cannot %s matrices with differing number of rows!";
     protected static final String ERROR_DIFFERING_COLS = "Cannot %s matrices with differing number of columns!";
@@ -19,7 +19,7 @@ public class MtxMatrix {
 
     private final int rows;
     private final int cols;
-    private final int[][] matrix;
+    private int[][] matrix;
 
 
     // ----------------------- Constructors ------------------------
@@ -134,7 +134,24 @@ public class MtxMatrix {
         return true;
     }
 
-    // @TODO: Add clone()
+    @Override
+    public MtxMatrix clone() {
+        try {
+            MtxMatrix clone = shallowClone();
+            clone.matrix = this.matrix.clone();
+            for (int r = 0; r < this.rows; r++) {
+                clone.matrix[r] = this.matrix[r].clone();
+            }
+            return clone;
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError(e);
+        }
+    }
+
+    MtxMatrix shallowClone() throws CloneNotSupportedException {
+        return (MtxMatrix) super.clone();
+    }
+
     public MtxMatrix copy() {
         int r = this.rows;
         int c = this.cols;
