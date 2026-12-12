@@ -1,6 +1,7 @@
 package com.edavalos.mtx.util.string;
 
 import com.edavalos.mtx.util.math.MtxMath;
+import com.edavalos.mtx.util.math.collection.MtxSort;
 
 import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
@@ -699,8 +700,8 @@ public final class MtxStringUtil {
         }
         char[] charArray1 = str1.toCharArray();
         char[] charArray2 = str2.toCharArray();
-        Arrays.sort(charArray1);
-        Arrays.sort(charArray2);
+        MtxSort.sort(charArray1);
+        MtxSort.sort(charArray2);
         return Arrays.equals(charArray1, charArray2);
     }
 
