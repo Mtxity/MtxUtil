@@ -120,6 +120,46 @@ public class MtxSortTest {
     }
 
     // ---------------------------------------------------------
+    // char[] tests
+    // ---------------------------------------------------------
+
+    @Test
+    void sortCharArray() {
+        char[] values = {'z', 'A', '\u0000', 'a', '\uffff', '0'};
+
+        MtxSort.sort(values);
+
+        assertArrayEquals(new char[]{'\u0000', '0', 'A', 'a', 'z', '\uffff'}, values);
+    }
+
+    @Test
+    void sortEmptyCharArray() {
+        char[] values = {};
+
+        MtxSort.sort(values);
+
+        assertArrayEquals(new char[]{}, values);
+    }
+
+    @Test
+    void sortSingleElementCharArray() {
+        char[] values = {'x'};
+
+        MtxSort.sort(values);
+
+        assertArrayEquals(new char[]{'x'}, values);
+    }
+
+    @Test
+    void sortCharArrayWithDuplicates() {
+        char[] values = {'b', 'a', 'b', 'A', 'a'};
+
+        MtxSort.sort(values);
+
+        assertArrayEquals(new char[]{'A', 'a', 'a', 'b', 'b'}, values);
+    }
+
+    // ---------------------------------------------------------
     // double[] tests
     // ---------------------------------------------------------
 
@@ -323,10 +363,27 @@ public class MtxSortTest {
     // Parallel sorting tests
     // ---------------------------------------------------------
 
+    // @TODO: Add very large size test to properly test multithreaded sorting
+
     @Test
     void sortLargeIntArrayInParallel() {
         int[] values = randomInts(PARALLEL_SIZE);
         int[] expected = values.clone();
+
+        Arrays.sort(expected);
+        MtxSort.sort(values);
+
+        assertArrayEquals(expected, values);
+    }
+
+    @Test
+    void sortLargeCharArrayInParallel() {
+        Random random = new Random(12345);
+        char[] values = new char[PARALLEL_SIZE];
+        for (int i = 0; i < values.length; i++) {
+            values[i] = (char) random.nextInt(Character.MAX_VALUE + 1);
+        }
+        char[] expected = values.clone();
 
         Arrays.sort(expected);
         MtxSort.sort(values);
@@ -412,6 +469,11 @@ public class MtxSortTest {
         assertDoesNotThrow(
                 () -> MtxSort.sort((int[]) null)
         );
+    }
+
+    @Test
+    void sortNullCharArrayDoesNotThrowException() {
+        assertDoesNotThrow(() -> MtxSort.sort((char[]) null));
     }
 
     @Test
