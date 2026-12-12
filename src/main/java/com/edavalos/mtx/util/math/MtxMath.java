@@ -5,8 +5,12 @@ import com.edavalos.mtx.util.list.MtxList;
 import com.edavalos.mtx.util.math.collection.MtxSort;
 
 import java.math.BigInteger;
-// @TODO Remove wildcard and import only what's necessary
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
 
 public final class MtxMath {
     private static final int DEFAULT_SIZE = 8;
