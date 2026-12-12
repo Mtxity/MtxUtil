@@ -22,6 +22,17 @@ public final class MtxSort {
     }
 
     /**
+     * Sorts a char array in ascending order.
+     */
+    public static void sort(char[] values) {
+        if (values == null || values.length == 0) {
+            return;
+        }
+
+        sort(values.length, new CharArrayAccess(values));
+    }
+
+    /**
      * Sorts a double array in ascending order.
      */
     public static void sort(double[] values) {
@@ -209,6 +220,57 @@ public final class MtxSort {
         @Override
         public void swapBuffers() {
             int[] temp = source;
+            source = destination;
+            destination = temp;
+        }
+
+        @Override
+        public void copyBackIfNecessary(int length) {
+            if (source != values) {
+                System.arraycopy(source, 0, values, 0, length);
+            }
+        }
+    }
+
+    /**
+     * char[] storage implementation.
+     */
+    private static final class CharArrayAccess implements ArrayAccess {
+
+        private final char[] values;
+        private char[] buffer;
+        private char[] source;
+        private char[] destination;
+
+        CharArrayAccess(char[] values) {
+            this.values = values;
+        }
+
+        @Override
+        public int length() {
+            return values.length;
+        }
+
+        @Override
+        public void initializeBuffer(int length) {
+            buffer = new char[length];
+            source = values;
+            destination = buffer;
+        }
+
+        @Override
+        public int compareSource(int left, int right) {
+            return Character.compare(source[left], source[right]);
+        }
+
+        @Override
+        public void copyFromSource(int sourceIndex, int destinationIndex) {
+            destination[destinationIndex] = source[sourceIndex];
+        }
+
+        @Override
+        public void swapBuffers() {
+            char[] temp = source;
             source = destination;
             destination = temp;
         }
