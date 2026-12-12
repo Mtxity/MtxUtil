@@ -340,6 +340,35 @@ public class MtxMatrixTest {
     }
 
     @Test
+    public void testClone() {
+        MtxMatrix clone = mtxMatrix.clone();
+        assertEquals(mtxMatrix, clone);
+
+        clone.setValueAt(0, 0, 99);
+        assertFalse(mtxMatrix.equals(clone));
+        assertEquals(1, mtxMatrix.getValueAt(0, 0));
+    }
+
+    @Test
+    public void testClone_emptyMatrix() {
+        MtxMatrix emptyMatrix = new MtxMatrix(0, 0);
+        assertEquals(emptyMatrix, emptyMatrix.clone());
+    }
+
+    @Test
+    public void testClone_cloneNotSupported() {
+        MtxMatrix matrix = new MtxMatrix(1, 1) {
+            @Override
+            MtxMatrix shallowClone() throws CloneNotSupportedException {
+                throw new CloneNotSupportedException();
+            }
+        };
+
+        AssertionError error = assertThrows(AssertionError.class, matrix::clone);
+        assertTrue(error.getCause() instanceof CloneNotSupportedException);
+    }
+
+    @Test
     public void testTranspose() {
         MtxMatrix m = new MtxMatrix(
                 new int[]{1, 2, 3},
