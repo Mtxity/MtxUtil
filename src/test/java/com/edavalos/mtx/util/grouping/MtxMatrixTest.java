@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -132,6 +133,23 @@ public class MtxMatrixTest {
 
             assertEquals("Index 3 out of bounds for length 3", rowTooBig.getMessage());
             assertEquals("Index 3 out of bounds for length 3", colTooBig.getMessage());
+        }
+    }
+
+    @Nested
+    public class GetRowsTests {
+        @Test
+        public void testGetRows_returnsIndependentArrays() {
+            int[][] rows = mtxMatrix.getRows();
+
+            assertArrayEquals(new int[]{1, 2, 3}, rows[0]);
+            assertArrayEquals(new int[]{4, 5, 6}, rows[1]);
+            assertArrayEquals(new int[]{7, 8, 9}, rows[2]);
+
+            rows[0][0] = 100;
+            rows[1] = new int[]{100, 100, 100};
+            assertEquals(1, mtxMatrix.getValueAt(0, 0));
+            assertEquals(4, mtxMatrix.getValueAt(1, 0));
         }
     }
 
