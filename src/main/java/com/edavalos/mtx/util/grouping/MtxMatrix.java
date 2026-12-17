@@ -70,6 +70,14 @@ public class MtxMatrix implements Cloneable {
         return this.matrix[row][column];
     }
 
+    public int[][] getRows() {
+        int[][] rowsCopy = new int[this.rows][this.cols];
+        for (int r = 0; r < this.rows; r++) {
+            rowsCopy[r] = this.matrix[r].clone();
+        }
+        return rowsCopy;
+    }
+
     @Override
     public String toString() {
         if (this.rows == 0) {
