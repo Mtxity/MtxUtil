@@ -624,6 +624,19 @@ public class MtxMatrixTest {
     }
 
     @Test
+    public void testIsUpperTriangular() {
+        MtxMatrix upperTriangular = new MtxMatrix(
+                new int[]{1, 2, 3},
+                new int[]{0, 5, 6},
+                new int[]{0, 0, 9}
+        );
+        assertTrue(upperTriangular.isUpperTriangular());
+        assertFalse(mtxMatrix.isUpperTriangular());
+        assertFalse(new MtxMatrix(0, 0).isUpperTriangular());
+        assertFalse(new MtxMatrix(2, 3).isUpperTriangular());
+    }
+
+    @Test
     public void testTrace() {
         assertEquals(15, mtxMatrix.trace());
         assertEquals(15, MtxMatrix.trace(mtxMatrix));
