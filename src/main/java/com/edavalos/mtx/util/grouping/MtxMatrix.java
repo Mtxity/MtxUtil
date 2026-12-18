@@ -291,6 +291,10 @@ public class MtxMatrix implements Cloneable {
         return true;
     }
 
+    public boolean isInvertible() {
+        return this.isSquare() && this.determinant() != 0;
+    }
+
     public boolean isUpperTriangular() {
         if (!this.isSquare() || this.rows == 0) {
             return false;
