@@ -140,6 +140,27 @@ public class MtxMatrixTest {
     public class GetRowsAndColumnsTests {
 
         @Test
+        public void testGetRow_returnsIndependentArray() {
+            int[] row = mtxMatrix.getRow(1);
+
+            assertArrayEquals(new int[]{4, 5, 6}, row);
+            row[0] = 100;
+            assertEquals(4, mtxMatrix.getValueAt(1, 0));
+        }
+
+        @Test
+        public void testGetRow_outOfBounds() {
+            assertEquals("Index -1 out of bounds for length 3", assertThrows(
+                    IndexOutOfBoundsException.class,
+                    () -> mtxMatrix.getRow(-1)
+            ).getMessage());
+            assertEquals("Index 3 out of bounds for length 3", assertThrows(
+                    IndexOutOfBoundsException.class,
+                    () -> mtxMatrix.getRow(3)
+            ).getMessage());
+        }
+
+        @Test
         public void testGetRows_returnsIndependentArrays() {
             int[][] rows = mtxMatrix.getRows();
 
