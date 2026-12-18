@@ -137,7 +137,8 @@ public class MtxMatrixTest {
     }
 
     @Nested
-    public class GetRowsTests {
+    public class GetRowsAndColumnsTests {
+
         @Test
         public void testGetRows_returnsIndependentArrays() {
             int[][] rows = mtxMatrix.getRows();
@@ -150,6 +151,20 @@ public class MtxMatrixTest {
             rows[1] = new int[]{100, 100, 100};
             assertEquals(1, mtxMatrix.getValueAt(0, 0));
             assertEquals(4, mtxMatrix.getValueAt(1, 0));
+        }
+
+        @Test
+        public void testGetColumns_returnsIndependentArrays() {
+            int[][] columns = mtxMatrix.getColumns();
+
+            assertArrayEquals(new int[]{1, 4, 7}, columns[0]);
+            assertArrayEquals(new int[]{2, 5, 8}, columns[1]);
+            assertArrayEquals(new int[]{3, 6, 9}, columns[2]);
+
+            columns[0][0] = 100;
+            columns[1] = new int[]{100, 100, 100};
+            assertEquals(1, mtxMatrix.getValueAt(0, 0));
+            assertEquals(2, mtxMatrix.getValueAt(0, 1));
         }
     }
 
