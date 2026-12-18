@@ -637,6 +637,19 @@ public class MtxMatrixTest {
     }
 
     @Test
+    public void testIsLowerTriangular() {
+        MtxMatrix lowerTriangular = new MtxMatrix(
+                new int[]{1, 0, 0},
+                new int[]{2, 5, 0},
+                new int[]{3, 6, 9}
+        );
+        assertTrue(lowerTriangular.isLowerTriangular());
+        assertFalse(mtxMatrix.isLowerTriangular());
+        assertFalse(new MtxMatrix(0, 0).isLowerTriangular());
+        assertFalse(new MtxMatrix(2, 3).isLowerTriangular());
+    }
+
+    @Test
     public void testTrace() {
         assertEquals(15, mtxMatrix.trace());
         assertEquals(15, MtxMatrix.trace(mtxMatrix));
