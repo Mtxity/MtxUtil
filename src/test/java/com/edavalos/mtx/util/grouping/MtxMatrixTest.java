@@ -624,6 +624,23 @@ public class MtxMatrixTest {
     }
 
     @Test
+    public void testIsInvertible() {
+        MtxMatrix invertible = new MtxMatrix(
+                new int[]{1, 2},
+                new int[]{3, 5}
+        );
+        MtxMatrix singular = new MtxMatrix(
+                new int[]{1, 2},
+                new int[]{2, 4}
+        );
+
+        assertTrue(invertible.isInvertible());
+        assertFalse(singular.isInvertible());
+        assertFalse(new MtxMatrix(2, 3).isInvertible());
+        assertTrue(new MtxMatrix(0, 0).isInvertible());
+    }
+
+    @Test
     public void testIsUpperTriangular() {
         MtxMatrix upperTriangular = new MtxMatrix(
                 new int[]{1, 2, 3},
