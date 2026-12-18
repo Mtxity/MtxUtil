@@ -291,6 +291,20 @@ public class MtxMatrix implements Cloneable {
         return true;
     }
 
+    public boolean isUpperTriangular() {
+        if (!this.isSquare() || this.rows == 0) {
+            return false;
+        }
+        for (int r = 1; r < this.rows; r++) {
+            for (int c = 0; c < r; c++) {
+                if (this.matrix[r][c] != 0) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
     public int trace() {
         if (!this.isSquare()) {
             throw new IllegalArgumentException(ERROR_NOT_SQUARE);
