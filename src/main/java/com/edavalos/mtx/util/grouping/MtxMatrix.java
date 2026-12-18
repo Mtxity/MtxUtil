@@ -78,6 +78,13 @@ public class MtxMatrix implements Cloneable {
         return rowsCopy;
     }
 
+    public int[] getRow(int row) {
+        if (row < 0 || row >= this.rows) {
+            throw new IndexOutOfBoundsException(String.format(ERROR_IDX_OOB, row, this.rows));
+        }
+        return this.matrix[row].clone();
+    }
+
     public int[][] getColumns() {
         int[][] columnsCopy = new int[this.cols][this.rows];
         for (int c = 0; c < this.cols; c++) {
