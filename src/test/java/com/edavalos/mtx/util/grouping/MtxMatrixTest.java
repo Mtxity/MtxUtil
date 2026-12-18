@@ -501,6 +501,42 @@ public class MtxMatrixTest {
     }
 
     @Test
+    public void testHadamardProduct() {
+        MtxMatrix first = new MtxMatrix(
+                new int[]{1, 2, 3},
+                new int[]{4, 5, 6}
+        );
+        MtxMatrix second = new MtxMatrix(
+                new int[]{7, 8, 9},
+                new int[]{10, 11, 12}
+        );
+
+        MtxMatrix product = first.hadamardProduct(second);
+
+        assertEquals(new MtxMatrix(
+                new int[]{7, 16, 27},
+                new int[]{40, 55, 72}
+        ), product);
+        assertEquals(1, first.getValueAt(0, 0));
+        assertEquals(7, second.getValueAt(0, 0));
+    }
+
+    @Test
+    public void testHadamardProduct_differingDimensions() {
+        IndexOutOfBoundsException exception = assertThrows(
+                IndexOutOfBoundsException.class,
+                () -> new MtxMatrix(2, 3).hadamardProduct(new MtxMatrix(3, 2))
+        );
+        assertEquals(String.format(MtxMatrix.ERROR_DIFFERING_ROWS, "multiply"), exception.getMessage());
+
+        IndexOutOfBoundsException columnException = assertThrows(
+                IndexOutOfBoundsException.class,
+                () -> new MtxMatrix(2, 3).hadamardProduct(new MtxMatrix(2, 2))
+        );
+        assertEquals(String.format(MtxMatrix.ERROR_DIFFERING_COLS, "multiply"), columnException.getMessage());
+    }
+
+    @Test
     public void testDotProduct() {
         MtxMatrix m1 = new MtxMatrix(
                 new int[]{1,2,3},
