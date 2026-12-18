@@ -95,6 +95,17 @@ public class MtxMatrix implements Cloneable {
         return columnsCopy;
     }
 
+    public int[] getColumn(int column) {
+        if (column < 0 || column >= this.cols) {
+            throw new IndexOutOfBoundsException(String.format(ERROR_IDX_OOB, column, this.cols));
+        }
+        int[] columnCopy = new int[this.rows];
+        for (int r = 0; r < this.rows; r++) {
+            columnCopy[r] = this.matrix[r][column];
+        }
+        return columnCopy;
+    }
+
     @Override
     public String toString() {
         if (this.rows == 0) {
