@@ -78,6 +78,16 @@ public class MtxMatrix implements Cloneable {
         return rowsCopy;
     }
 
+    public int[][] getColumns() {
+        int[][] columnsCopy = new int[this.cols][this.rows];
+        for (int c = 0; c < this.cols; c++) {
+            for (int r = 0; r < this.rows; r++) {
+                columnsCopy[c][r] = this.matrix[r][c];
+            }
+        }
+        return columnsCopy;
+    }
+
     @Override
     public String toString() {
         if (this.rows == 0) {
