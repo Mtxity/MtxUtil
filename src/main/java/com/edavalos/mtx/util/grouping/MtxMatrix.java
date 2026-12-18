@@ -4,6 +4,8 @@ import com.edavalos.mtx.util.math.MtxMath;
 import com.edavalos.mtx.util.string.MtxStringUtil;
 
 import java.util.HashMap;
+import java.util.Objects;
+import java.util.function.IntUnaryOperator;
 import java.util.regex.Pattern;
 
 public class MtxMatrix implements Cloneable {
@@ -225,6 +227,17 @@ public class MtxMatrix implements Cloneable {
             }
         }
         return product;
+    }
+
+    public MtxMatrix map(IntUnaryOperator operator) {
+        Objects.requireNonNull(operator, "operator");
+        MtxMatrix mapped = new MtxMatrix(this.rows, this.cols);
+        for (int r = 0; r < this.rows; r++) {
+            for (int c = 0; c < this.cols; c++) {
+                mapped.matrix[r][c] = operator.applyAsInt(this.matrix[r][c]);
+            }
+        }
+        return mapped;
     }
 
     public MtxMatrix rotate(boolean clockwise) {
