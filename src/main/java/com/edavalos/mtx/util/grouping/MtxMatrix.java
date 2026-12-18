@@ -210,6 +210,23 @@ public class MtxMatrix implements Cloneable {
         return t;
     }
 
+    public MtxMatrix hadamardProduct(MtxMatrix other) {
+        if (this.rows != other.rows) {
+            throw new IndexOutOfBoundsException(String.format(ERROR_DIFFERING_ROWS, "multiply"));
+        }
+        if (this.cols != other.cols) {
+            throw new IndexOutOfBoundsException(String.format(ERROR_DIFFERING_COLS, "multiply"));
+        }
+
+        MtxMatrix product = new MtxMatrix(this.rows, this.cols);
+        for (int r = 0; r < this.rows; r++) {
+            for (int c = 0; c < this.cols; c++) {
+                product.matrix[r][c] = this.matrix[r][c] * other.matrix[r][c];
+            }
+        }
+        return product;
+    }
+
     public MtxMatrix rotate(boolean clockwise) {
         if (!this.isSquare()) {
             throw new IllegalArgumentException(ERROR_NOT_SQUARE);
