@@ -149,6 +149,15 @@ public class MtxMatrixTest {
         }
 
         @Test
+        public void testGetColumn_returnsIndependentArray() {
+            int[] column = mtxMatrix.getColumn(1);
+
+            assertArrayEquals(new int[]{2, 5, 8}, column);
+            column[0] = 100;
+            assertEquals(2, mtxMatrix.getValueAt(0, 1));
+        }
+
+        @Test
         public void testGetRow_outOfBounds() {
             assertEquals("Index -1 out of bounds for length 3", assertThrows(
                     IndexOutOfBoundsException.class,
@@ -157,6 +166,18 @@ public class MtxMatrixTest {
             assertEquals("Index 3 out of bounds for length 3", assertThrows(
                     IndexOutOfBoundsException.class,
                     () -> mtxMatrix.getRow(3)
+            ).getMessage());
+        }
+
+        @Test
+        public void testGetColumn_outOfBounds() {
+            assertEquals("Index -1 out of bounds for length 3", assertThrows(
+                    IndexOutOfBoundsException.class,
+                    () -> mtxMatrix.getColumn(-1)
+            ).getMessage());
+            assertEquals("Index 3 out of bounds for length 3", assertThrows(
+                    IndexOutOfBoundsException.class,
+                    () -> mtxMatrix.getColumn(3)
             ).getMessage());
         }
 
