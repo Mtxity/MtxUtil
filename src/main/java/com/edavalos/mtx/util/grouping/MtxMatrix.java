@@ -202,6 +202,19 @@ public class MtxMatrix implements Cloneable {
         return copy;
     }
 
+    public MtxMatrix submatrix(int startRow, int startColumn, int endRow, int endColumn) {
+        if (startRow < 0 || startRow > endRow || endRow > this.rows ||
+            startColumn < 0 || startColumn > endColumn || endColumn > this.cols) {
+            throw new IndexOutOfBoundsException("Invalid submatrix range");
+        }
+
+        MtxMatrix result = new MtxMatrix(endRow - startRow, endColumn - startColumn);
+        for (int r = startRow; r < endRow; r++) {
+            System.arraycopy(this.matrix[r], startColumn, result.matrix[r - startRow], 0, endColumn - startColumn);
+        }
+        return result;
+    }
+
     public MtxMatrix transpose() {
         MtxMatrix t = new MtxMatrix(this.cols, this.rows);
         for (int r = 0; r < this.rows; r++) {
