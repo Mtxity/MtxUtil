@@ -501,6 +501,55 @@ public class MtxMatrixTest {
     }
 
     @Test
+    public void testSubmatrix_returnsIndependentCopy() {
+        MtxMatrix slice = mtxMatrix.submatrix(0, 1, 2, 3);
+
+        assertEquals(new MtxMatrix(
+                new int[]{2, 3},
+                new int[]{5, 6}
+        ), slice);
+        slice.setValueAt(0, 0, 100);
+        assertEquals(2, mtxMatrix.getValueAt(0, 1));
+        mtxMatrix.setValueAt(1, 2, 200);
+        assertEquals(6, slice.getValueAt(1, 1));
+    }
+
+    @Test
+    public void testSubmatrix_emptyRanges() {
+        MtxMatrix noRows = mtxMatrix.submatrix(3, 1, 3, 3);
+        assertEquals(0, noRows.getRows().length);
+        assertEquals(2, noRows.getColumns().length);
+
+        MtxMatrix noColumns = mtxMatrix.submatrix(1, 2, 3, 2);
+        assertEquals(2, noColumns.getRows().length);
+        assertEquals(0, noColumns.getColumns().length);
+    }
+
+    @Test
+    public void testSubmatrix_invalidRanges() {
+        assertThrows(IndexOutOfBoundsException.class, () -> mtxMatrix.submatrix(-1, 0, 1, 1));
+        assertThrows(IndexOutOfBoundsException.class, () -> mtxMatrix.submatrix(0, -1, 1, 1));
+        assertThrows(IndexOutOfBoundsException.class, () -> mtxMatrix.submatrix(0, 0, 4, 1));
+        assertThrows(IndexOutOfBoundsException.class, () -> mtxMatrix.submatrix(0, 0, 1, 4));
+        assertThrows(IndexOutOfBoundsException.class, () -> mtxMatrix.submatrix(2, 0, 1, 1));
+        assertThrows(IndexOutOfBoundsException.class, () -> mtxMatrix.submatrix(0, 2, 1, 1));
+    }
+
+    @Test
+    public void testSubmatrix_columnEndAtAndBeyondBoundary() {
+        MtxMatrix rectangular = new MtxMatrix(
+                new int[]{1, 2, 3},
+                new int[]{4, 5, 6}
+        );
+
+        assertEquals(new MtxMatrix(
+                new int[]{3},
+                new int[]{6}
+        ), rectangular.submatrix(0, 2, 2, 3));
+        assertThrows(IndexOutOfBoundsException.class, () -> rectangular.submatrix(0, 2, 2, 4));
+    }
+
+    @Test
     public void testHadamardProduct() {
         MtxMatrix first = new MtxMatrix(
                 new int[]{1, 2, 3},
