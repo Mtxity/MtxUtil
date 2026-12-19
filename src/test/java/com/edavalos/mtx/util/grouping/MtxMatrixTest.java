@@ -537,6 +537,23 @@ public class MtxMatrixTest {
     }
 
     @Test
+    public void testMap_returnsTransformedCopy() {
+        MtxMatrix mapped = mtxMatrix.map(value -> value * 2);
+
+        assertEquals(new MtxMatrix(
+                new int[]{2, 4, 6},
+                new int[]{8, 10, 12},
+                new int[]{14, 16, 18}
+        ), mapped);
+        assertEquals(1, mtxMatrix.getValueAt(0, 0));
+    }
+
+    @Test
+    public void testMap_nullOperator() {
+        assertThrows(NullPointerException.class, () -> mtxMatrix.map(null));
+    }
+
+    @Test
     public void testDotProduct() {
         MtxMatrix m1 = new MtxMatrix(
                 new int[]{1,2,3},
