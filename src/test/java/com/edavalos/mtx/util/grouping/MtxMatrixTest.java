@@ -697,6 +697,35 @@ public class MtxMatrixTest {
     }
 
     @Test
+    public void testIsHankel_rectangular() {
+        assertTrue(new MtxMatrix(
+                new int[]{1, 2, 3, 4},
+                new int[]{2, 3, 4, 5},
+                new int[]{3, 4, 5, 6}
+        ).isHankel());
+        assertTrue(new MtxMatrix(
+                new int[]{1, 2},
+                new int[]{2, 3},
+                new int[]{3, 4},
+                new int[]{4, 5}
+        ).isHankel());
+        assertFalse(new MtxMatrix(
+                new int[]{1, 2, 3},
+                new int[]{2, 3, 4},
+                new int[]{3, 9, 5}
+        ).isHankel());
+    }
+
+    @Test
+    public void testIsHankel_singleDimensionAndEmpty() {
+        assertTrue(new MtxMatrix(new int[]{1, 2, 3}).isHankel());
+        assertTrue(new MtxMatrix(new int[]{1}, new int[]{2}, new int[]{3}).isHankel());
+        assertFalse(new MtxMatrix(0, 0).isHankel());
+        assertFalse(new MtxMatrix(0, 3).isHankel());
+        assertFalse(new MtxMatrix(3, 0).isHankel());
+    }
+
+    @Test
     public void testIsIdentity() {
         MtxMatrix id = MtxMatrix.getIdentityMatrix(3);
         assertTrue(id.isIdentity());
