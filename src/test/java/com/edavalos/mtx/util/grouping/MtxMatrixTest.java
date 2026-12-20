@@ -726,6 +726,35 @@ public class MtxMatrixTest {
     }
 
     @Test
+    public void testIsToeplitz_rectangular() {
+        assertTrue(new MtxMatrix(
+                new int[]{1, 2, 3, 4},
+                new int[]{5, 1, 2, 3},
+                new int[]{6, 5, 1, 2}
+        ).isToeplitz());
+        assertTrue(new MtxMatrix(
+                new int[]{1, 2},
+                new int[]{3, 1},
+                new int[]{4, 3},
+                new int[]{5, 4}
+        ).isToeplitz());
+        assertFalse(new MtxMatrix(
+                new int[]{1, 2, 3},
+                new int[]{4, 1, 2},
+                new int[]{5, 4, 9}
+        ).isToeplitz());
+    }
+
+    @Test
+    public void testIsToeplitz_singleDimensionAndEmpty() {
+        assertTrue(new MtxMatrix(new int[]{1, 2, 3}).isToeplitz());
+        assertTrue(new MtxMatrix(new int[]{1}, new int[]{2}, new int[]{3}).isToeplitz());
+        assertFalse(new MtxMatrix(0, 0).isToeplitz());
+        assertFalse(new MtxMatrix(0, 3).isToeplitz());
+        assertFalse(new MtxMatrix(3, 0).isToeplitz());
+    }
+
+    @Test
     public void testIsIdentity() {
         MtxMatrix id = MtxMatrix.getIdentityMatrix(3);
         assertTrue(id.isIdentity());
