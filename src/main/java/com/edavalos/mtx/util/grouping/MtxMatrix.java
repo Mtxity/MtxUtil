@@ -3,6 +3,7 @@ package com.edavalos.mtx.util.grouping;
 import com.edavalos.mtx.util.math.MtxMath;
 import com.edavalos.mtx.util.string.MtxStringUtil;
 
+import java.math.BigInteger;
 import java.util.HashMap;
 import java.util.Objects;
 import java.util.function.IntUnaryOperator;
@@ -62,6 +63,21 @@ public class MtxMatrix implements Cloneable {
         if (column < 0 || column >= this.cols) {
             throw new IndexOutOfBoundsException(String.format(ERROR_IDX_OOB, column, this.cols));
         }
+    }
+
+    private static BigInteger[][] multiplyBigIntegerMatrices(BigInteger[][] left, BigInteger[][] right) {
+        int n = left.length;
+        BigInteger[][] product = new BigInteger[n][n];
+        for (int r = 0; r < n; r++) {
+            for (int c = 0; c < n; c++) {
+                BigInteger sum = BigInteger.ZERO;
+                for (int k = 0; k < n; k++) {
+                    sum = sum.add(left[r][k].multiply(right[k][c]));
+                }
+                product[r][c] = sum;
+            }
+        }
+        return product;
     }
 
 
