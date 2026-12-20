@@ -320,6 +320,20 @@ public class MtxMatrix implements Cloneable {
         return true;
     }
 
+    public boolean isCentrosymmetric() {
+        if (!this.isSquare() || this.rows == 0) {
+            return false;
+        }
+        for (int r = 0; r < this.rows; r++) {
+            for (int c = 0; c < this.cols; c++) {
+                if (this.matrix[r][c] != this.matrix[this.rows - 1 - r][this.cols - 1 - c]) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
     public boolean isIdentity() {
         if (!this.isSquare() || this.rows == 0) {
             return false;
