@@ -755,6 +755,32 @@ public class MtxMatrixTest {
     }
 
     @Test
+    public void testIsCentrosymmetric() {
+        assertTrue(new MtxMatrix(
+                new int[]{1, 2, 3},
+                new int[]{4, 5, 4},
+                new int[]{3, 2, 1}
+        ).isCentrosymmetric());
+        assertTrue(new MtxMatrix(
+                new int[]{1, 2},
+                new int[]{2, 1}
+        ).isCentrosymmetric());
+        assertFalse(new MtxMatrix(
+                new int[]{1, 2, 3},
+                new int[]{4, 5, 6},
+                new int[]{3, 2, 1}
+        ).isCentrosymmetric());
+        assertFalse(mtxMatrix.isCentrosymmetric());
+    }
+
+    @Test
+    public void testIsCentrosymmetric_dimensions() {
+        assertTrue(new MtxMatrix(new int[]{7}).isCentrosymmetric());
+        assertFalse(new MtxMatrix(0, 0).isCentrosymmetric());
+        assertFalse(new MtxMatrix(2, 3).isCentrosymmetric());
+    }
+
+    @Test
     public void testIsIdentity() {
         MtxMatrix id = MtxMatrix.getIdentityMatrix(3);
         assertTrue(id.isIdentity());
