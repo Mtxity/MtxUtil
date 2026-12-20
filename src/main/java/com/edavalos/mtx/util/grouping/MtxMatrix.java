@@ -334,6 +334,20 @@ public class MtxMatrix implements Cloneable {
         return true;
     }
 
+    public boolean isPersymmetric() {
+        if (!this.isSquare() || this.rows == 0) {
+            return false;
+        }
+        for (int r = 0; r < this.rows; r++) {
+            for (int c = 0; c < this.cols - 1 - r; c++) {
+                if (this.matrix[r][c] != this.matrix[this.rows - 1 - c][this.cols - 1 - r]) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
     public boolean isIdentity() {
         if (!this.isSquare() || this.rows == 0) {
             return false;
