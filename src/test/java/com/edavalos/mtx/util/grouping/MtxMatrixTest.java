@@ -781,6 +781,31 @@ public class MtxMatrixTest {
     }
 
     @Test
+    public void testIsPersymmetric() {
+        assertTrue(new MtxMatrix(
+                new int[]{1, 2, 3},
+                new int[]{4, 5, 2},
+                new int[]{6, 4, 1}
+        ).isPersymmetric());
+        assertTrue(new MtxMatrix(
+                new int[]{1, 2},
+                new int[]{3, 1}
+        ).isPersymmetric());
+        assertFalse(new MtxMatrix(
+                new int[]{1, 2, 3},
+                new int[]{4, 5, 2},
+                new int[]{6, 9, 1}
+        ).isPersymmetric());
+    }
+
+    @Test
+    public void testIsPersymmetric_dimensions() {
+        assertTrue(new MtxMatrix(new int[]{7}).isPersymmetric());
+        assertFalse(new MtxMatrix(0, 0).isPersymmetric());
+        assertFalse(new MtxMatrix(2, 3).isPersymmetric());
+    }
+
+    @Test
     public void testIsIdentity() {
         MtxMatrix id = MtxMatrix.getIdentityMatrix(3);
         assertTrue(id.isIdentity());
