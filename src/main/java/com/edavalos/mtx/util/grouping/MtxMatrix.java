@@ -65,6 +65,25 @@ public class MtxMatrix implements Cloneable {
         }
     }
 
+    private MtxMatrix rotate(boolean clockwise, int times) {
+        if (times < 0) {
+            throw new IllegalArgumentException("Times must be nonnegative");
+        }
+        if (!this.isSquare()) {
+            throw new IllegalArgumentException(ERROR_NOT_SQUARE);
+        }
+
+        int turns = times % 4;
+        if (turns == 0) {
+            return copy();
+        }
+        MtxMatrix rotated = this.rotate(clockwise);
+        for (int i = 1; i < turns; i++) {
+            rotated = rotated.rotate(clockwise);
+        }
+        return rotated;
+    }
+
     private static BigInteger[][] multiplyBigIntegerMatrices(BigInteger[][] left, BigInteger[][] right) {
         int n = left.length;
         BigInteger[][] product = new BigInteger[n][n];
@@ -292,22 +311,15 @@ public class MtxMatrix implements Cloneable {
     }
 
     public MtxMatrix rotateClockwise(int times) {
-        if (times < 0) {
-            throw new IllegalArgumentException("Times must be nonnegative");
-        }
-        if (!this.isSquare()) {
-            throw new IllegalArgumentException(ERROR_NOT_SQUARE);
-        }
+        return this.rotate(true, times);
+    }
 
-        int turns = times % 4;
-        if (turns == 0) {
-            return copy();
-        }
-        MtxMatrix rotated = rotate(true);
-        for (int i = 1; i < turns; i++) {
-            rotated = rotated.rotate(true);
-        }
-        return rotated;
+    public MtxMatrix rotateCounterclockwise() {
+        return this.rotateCounterclockwise(1);
+    }
+
+    public MtxMatrix rotateCounterclockwise(int times) {
+        return this.rotate(false, times);
     }
 
     public boolean isSquare() {
