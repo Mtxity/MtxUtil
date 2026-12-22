@@ -322,6 +322,10 @@ public class MtxMatrix implements Cloneable {
         return this.rotate(false, times);
     }
 
+    public MtxMatrix rotate180() {
+        return this.rotate(true, 2);
+    }
+
     public boolean isSquare() {
         return this.rows == this.cols;
     }
