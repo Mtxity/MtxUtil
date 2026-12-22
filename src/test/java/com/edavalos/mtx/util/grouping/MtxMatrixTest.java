@@ -835,6 +835,31 @@ public class MtxMatrixTest {
     }
 
     @Test
+    public void testIsIdempotent() {
+        assertTrue(new MtxMatrix(3, 3).isIdempotent());
+        assertTrue(new MtxMatrix(
+                new int[]{1, 2},
+                new int[]{0, 0}
+        ).isIdempotent());
+        assertTrue(MtxMatrix.getIdentityMatrix(3).isIdempotent());
+        assertFalse(new MtxMatrix(
+                new int[]{2, 0},
+                new int[]{0, 1}
+        ).isIdempotent());
+    }
+
+    @Test
+    public void testIsIdempotent_dimensionsAndOverflow() {
+        assertTrue(new MtxMatrix(new int[]{1}).isIdempotent());
+        assertFalse(new MtxMatrix(0, 0).isIdempotent());
+        assertFalse(new MtxMatrix(2, 3).isIdempotent());
+        assertFalse(new MtxMatrix(
+                new int[]{1, 65536},
+                new int[]{65536, 0}
+        ).isIdempotent());
+    }
+
+    @Test
     public void testIsNilpotent() {
         assertTrue(new MtxMatrix(3, 3).isNilpotent());
         assertTrue(new MtxMatrix(
