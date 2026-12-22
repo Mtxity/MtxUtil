@@ -410,6 +410,28 @@ public class MtxMatrix implements Cloneable {
         return this.isSquare() && this.determinant() != 0;
     }
 
+    public boolean isIdempotent() {
+        if (!this.isSquare() || this.rows == 0) {
+            return false;
+        }
+        int n = this.rows;
+        BigInteger[][] values = new BigInteger[n][n];
+        for (int r = 0; r < n; r++) {
+            for (int c = 0; c < n; c++) {
+                values[r][c] = BigInteger.valueOf(this.matrix[r][c]);
+            }
+        }
+        BigInteger[][] squared = multiplyBigIntegerMatrices(values, values);
+        for (int r = 0; r < n; r++) {
+            for (int c = 0; c < n; c++) {
+                if (!squared[r][c].equals(values[r][c])) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
     public boolean isNilpotent() {
         if (!this.isSquare() || this.rows == 0) {
             return false;
