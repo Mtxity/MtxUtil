@@ -657,6 +657,34 @@ public class MtxMatrixTest {
     }
 
     @Test
+    public void testRotate180_returnsIndependentCopy() {
+        MtxMatrix rotated = mtxMatrix.rotate180();
+
+        assertEquals(new MtxMatrix(
+                new int[]{9, 8, 7},
+                new int[]{6, 5, 4},
+                new int[]{3, 2, 1}
+        ), rotated);
+        assertEquals(new MtxMatrix(
+                new int[]{1, 2, 3},
+                new int[]{4, 5, 6},
+                new int[]{7, 8, 9}
+        ), mtxMatrix);
+        rotated.setValueAt(0, 0, 100);
+        assertEquals(9, mtxMatrix.getValueAt(2, 2));
+        mtxMatrix.setValueAt(0, 0, 200);
+        assertEquals(1, rotated.getValueAt(2, 2));
+    }
+
+    @Test
+    public void testRotate180_nonSquare() {
+        assertEquals(MtxMatrix.ERROR_NOT_SQUARE, assertThrows(
+                IllegalArgumentException.class,
+                () -> new MtxMatrix(new int[]{2, 4}).rotate180()
+        ).getMessage());
+    }
+
+    @Test
     public void testSubmatrix_returnsIndependentCopy() {
         MtxMatrix slice = mtxMatrix.submatrix(0, 1, 2, 3);
 
