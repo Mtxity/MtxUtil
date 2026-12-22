@@ -501,6 +501,89 @@ public class MtxMatrixTest {
     }
 
     @Test
+    public void testRotateClockwise_returnsIndependentCopy() {
+        MtxMatrix rotated = mtxMatrix.rotateClockwise();
+
+        assertEquals(new MtxMatrix(
+                new int[]{7, 4, 1},
+                new int[]{8, 5, 2},
+                new int[]{9, 6, 3}
+        ), rotated);
+        assertEquals(new MtxMatrix(
+                new int[]{1, 2, 3},
+                new int[]{4, 5, 6},
+                new int[]{7, 8, 9}
+        ), mtxMatrix);
+
+        rotated.setValueAt(0, 0, 100);
+        assertEquals(7, mtxMatrix.getValueAt(2, 0));
+        mtxMatrix.setValueAt(0, 0, 200);
+        assertEquals(1, rotated.getValueAt(0, 2));
+    }
+
+    @Test
+    public void testRotateClockwise_nonSquare() {
+        assertEquals(MtxMatrix.ERROR_NOT_SQUARE, assertThrows(
+                IllegalArgumentException.class,
+                () -> new MtxMatrix(new int[]{2, 4}).rotateClockwise()
+        ).getMessage());
+    }
+
+    @Test
+    public void testRotateClockwise_times() {
+        MtxMatrix once = new MtxMatrix(
+                new int[]{7, 4, 1},
+                new int[]{8, 5, 2},
+                new int[]{9, 6, 3}
+        );
+        MtxMatrix twice = new MtxMatrix(
+                new int[]{9, 8, 7},
+                new int[]{6, 5, 4},
+                new int[]{3, 2, 1}
+        );
+        MtxMatrix threeTimes = new MtxMatrix(
+                new int[]{3, 6, 9},
+                new int[]{2, 5, 8},
+                new int[]{1, 4, 7}
+        );
+
+        assertEquals(mtxMatrix, mtxMatrix.rotateClockwise(0));
+        assertEquals(once, mtxMatrix.rotateClockwise(1));
+        assertEquals(twice, mtxMatrix.rotateClockwise(2));
+        assertEquals(threeTimes, mtxMatrix.rotateClockwise(3));
+        assertEquals(mtxMatrix, mtxMatrix.rotateClockwise(4));
+        assertEquals(once, mtxMatrix.rotateClockwise(5));
+        assertEquals(threeTimes, mtxMatrix.rotateClockwise(Integer.MAX_VALUE));
+        assertEquals(new MtxMatrix(
+                new int[]{1, 2, 3},
+                new int[]{4, 5, 6},
+                new int[]{7, 8, 9}
+        ), mtxMatrix);
+    }
+
+    @Test
+    public void testRotateClockwise_zeroTurns_returnsIndependentCopy() {
+        MtxMatrix rotated = mtxMatrix.rotateClockwise(0);
+        rotated.setValueAt(0, 0, 100);
+        assertEquals(1, mtxMatrix.getValueAt(0, 0));
+        mtxMatrix.setValueAt(1, 1, 200);
+        assertEquals(5, rotated.getValueAt(1, 1));
+    }
+
+    @Test
+    public void testRotateClockwise_negativeTimes() {
+        assertThrows(IllegalArgumentException.class, () -> mtxMatrix.rotateClockwise(-1));
+    }
+
+    @Test
+    public void testRotateClockwise_times_nonSquare() {
+        assertEquals(MtxMatrix.ERROR_NOT_SQUARE, assertThrows(
+                IllegalArgumentException.class,
+                () -> new MtxMatrix(new int[]{2, 4}).rotateClockwise(0)
+        ).getMessage());
+    }
+
+    @Test
     public void testSubmatrix_returnsIndependentCopy() {
         MtxMatrix slice = mtxMatrix.submatrix(0, 1, 2, 3);
 
