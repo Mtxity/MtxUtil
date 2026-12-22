@@ -835,6 +835,33 @@ public class MtxMatrixTest {
     }
 
     @Test
+    public void testIsNilpotent() {
+        assertTrue(new MtxMatrix(3, 3).isNilpotent());
+        assertTrue(new MtxMatrix(
+                new int[]{0, 1, 0},
+                new int[]{0, 0, 1},
+                new int[]{0, 0, 0}
+        ).isNilpotent());
+        assertTrue(new MtxMatrix(
+                new int[]{65536, 65536},
+                new int[]{-65536, -65536}
+        ).isNilpotent());
+        assertFalse(new MtxMatrix(
+                new int[]{65536, 0},
+                new int[]{0, 0}
+        ).isNilpotent());
+        assertFalse(MtxMatrix.getIdentityMatrix(3).isNilpotent());
+    }
+
+    @Test
+    public void testIsNilpotent_dimensions() {
+        assertTrue(new MtxMatrix(new int[]{0}).isNilpotent());
+        assertFalse(new MtxMatrix(new int[]{1}).isNilpotent());
+        assertFalse(new MtxMatrix(0, 0).isNilpotent());
+        assertFalse(new MtxMatrix(2, 3).isNilpotent());
+    }
+
+    @Test
     public void testIsInvertible() {
         MtxMatrix invertible = new MtxMatrix(
                 new int[]{1, 2},
