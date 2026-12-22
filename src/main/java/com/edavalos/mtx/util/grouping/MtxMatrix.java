@@ -410,6 +410,40 @@ public class MtxMatrix implements Cloneable {
         return this.isSquare() && this.determinant() != 0;
     }
 
+    public boolean isNilpotent() {
+        if (!this.isSquare() || this.rows == 0) {
+            return false;
+        }
+        int n = this.rows;
+        BigInteger[][] base = new BigInteger[n][n];
+        BigInteger[][] power = new BigInteger[n][n];
+        for (int r = 0; r < n; r++) {
+            for (int c = 0; c < n; c++) {
+                base[r][c] = BigInteger.valueOf(this.matrix[r][c]);
+                power[r][c] = r == c ? BigInteger.ONE : BigInteger.ZERO;
+            }
+        }
+        // A nilpotent n by n matrix always satisfies A^n = 0.
+        int exponent = n;
+        while (exponent > 0) {
+            if ((exponent & 1) != 0) {
+                power = multiplyBigIntegerMatrices(power, base);
+            }
+            exponent /= 2;
+            if (exponent > 0) {
+                base = multiplyBigIntegerMatrices(base, base);
+            }
+        }
+        for (BigInteger[] row : power) {
+            for (BigInteger value : row) {
+                if (value.signum() != 0) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
     public boolean isUpperTriangular() {
         if (!this.isSquare() || this.rows == 0) {
             return false;
