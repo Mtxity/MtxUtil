@@ -287,7 +287,28 @@ public class MtxMatrix implements Cloneable {
         return rot;
     }
 
-    // @TODO: Add rotation methods
+    public MtxMatrix rotateClockwise() {
+        return this.rotateClockwise(1);
+    }
+
+    public MtxMatrix rotateClockwise(int times) {
+        if (times < 0) {
+            throw new IllegalArgumentException("Times must be nonnegative");
+        }
+        if (!this.isSquare()) {
+            throw new IllegalArgumentException(ERROR_NOT_SQUARE);
+        }
+
+        int turns = times % 4;
+        if (turns == 0) {
+            return copy();
+        }
+        MtxMatrix rotated = rotate(true);
+        for (int i = 1; i < turns; i++) {
+            rotated = rotated.rotate(true);
+        }
+        return rotated;
+    }
 
     public boolean isSquare() {
         return this.rows == this.cols;
