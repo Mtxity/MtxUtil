@@ -728,18 +728,16 @@ public class MtxMatrix implements Cloneable {
             throw new IllegalArgumentException(String.format(ERROR_DIFFERING_ROWS_COLS, m1.cols, m2.rows));
         }
 
-        int m = m1.rows;
-        int n = m1.cols; // & m2.rows
-        int p = m2.cols;
-
-        MtxMatrix product = new MtxMatrix(m, p);
-        for (int m1r = 0; m1r < m; m1r++) {
-            for (int m2c = 0; m2c < p; m2c++) {
-                int subProduct = 0;
-                for (int i = 0; i < n; i++) {
-                    subProduct += m1.getValueAt(m1r, i) * m2.getValueAt(i, m2c);
+        MtxMatrix product = new MtxMatrix(m1.rows, m2.cols);
+        for (int r = 0; r < m1.rows; r++) {
+            int[] leftRow = m1.matrix[r];
+            int[] productRow = product.matrix[r];
+            for (int k = 0; k < m1.cols; k++) {
+                int leftValue = leftRow[k];
+                int[] rightRow = m2.matrix[k];
+                for (int c = 0; c < m2.cols; c++) {
+                    productRow[c] += leftValue * rightRow[c];
                 }
-                product.setValueAt(m1r, m2c, subProduct);
             }
         }
         return product;
