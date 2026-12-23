@@ -787,7 +787,9 @@ public class MtxMatrixTest {
 
     @Test
     public void testMap_nullOperator() {
-        assertThrows(NullPointerException.class, () -> mtxMatrix.map(null));
+        NullPointerException exception = assertThrows(NullPointerException.class, () -> mtxMatrix.map(null));
+        assertEquals("operator", exception.getMessage());
+        assertThrows(NullPointerException.class, () -> new MtxMatrix(0, 0).map(null));
     }
 
     @Test
