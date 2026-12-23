@@ -315,68 +315,72 @@ public class MtxMatrixTest {
         }
     }
 
-    @Test
-    public void testPow() {
-        MtxMatrix m = new MtxMatrix(
-                new int[]{1, 2},
-                new int[]{3, 4}
-        );
-        MtxMatrix expectedPow0 = new MtxMatrix(
-                new int[]{1, 0},
-                new int[]{0, 1}
-        );
-        assertEquals(expectedPow0, MtxMatrix.pow(m, 0));
-        assertEquals(m, MtxMatrix.pow(m, 1));
+    @Nested
+    public class PowTests {
 
-        MtxMatrix expectedPow2 = new MtxMatrix(
-                new int[]{7, 10},
-                new int[]{15, 22}
-        );
-        assertEquals(expectedPow2, MtxMatrix.pow(m, 2));
-    }
+        @Test
+        public void testPow() {
+            MtxMatrix m = new MtxMatrix(
+                    new int[]{1, 2},
+                    new int[]{3, 4}
+            );
+            MtxMatrix expectedPow0 = new MtxMatrix(
+                    new int[]{1, 0},
+                    new int[]{0, 1}
+            );
+            assertEquals(expectedPow0, MtxMatrix.pow(m, 0));
+            assertEquals(m, MtxMatrix.pow(m, 1));
 
-    @Test
-    public void testPow_zeroAndOneInPlace() {
-        MtxMatrix m = new MtxMatrix(new int[]{2, 3}, new int[]{4, 5});
-        m.pow(1);
-        assertEquals(new MtxMatrix(new int[]{2, 3}, new int[]{4, 5}), m);
-        m.pow(0);
-        assertEquals(new MtxMatrix(new int[]{1, 0}, new int[]{0, 1}), m);
+            MtxMatrix expectedPow2 = new MtxMatrix(
+                    new int[]{7, 10},
+                    new int[]{15, 22}
+            );
+            assertEquals(expectedPow2, MtxMatrix.pow(m, 2));
+        }
 
-        MtxMatrix empty = new MtxMatrix(0, 0);
-        empty.pow(0);
-        empty.pow(1);
-        assertEquals(new MtxMatrix(0, 0), empty);
-    }
+        @Test
+        public void testPow_zeroAndOneInPlace() {
+            MtxMatrix m = new MtxMatrix(new int[]{2, 3}, new int[]{4, 5});
+            m.pow(1);
+            assertEquals(new MtxMatrix(new int[]{2, 3}, new int[]{4, 5}), m);
+            m.pow(0);
+            assertEquals(new MtxMatrix(new int[]{1, 0}, new int[]{0, 1}), m);
 
-    @Test
-    public void testPow_oddAndEvenExponents() {
-        MtxMatrix m = new MtxMatrix(new int[]{1, 1}, new int[]{1, 0});
-        assertEquals(new MtxMatrix(new int[]{3, 2}, new int[]{2, 1}), MtxMatrix.pow(m, 3));
-        assertEquals(new MtxMatrix(new int[]{5, 3}, new int[]{3, 2}), MtxMatrix.pow(m, 4));
-        m.pow(5);
-        assertEquals(new MtxMatrix(new int[]{8, 5}, new int[]{5, 3}), m);
-    }
+            MtxMatrix empty = new MtxMatrix(0, 0);
+            empty.pow(0);
+            empty.pow(1);
+            assertEquals(new MtxMatrix(0, 0), empty);
+        }
 
-    @Test
-    public void testPow_oneReturnsIndependentCopy() {
-        MtxMatrix original = new MtxMatrix(new int[]{2, 3}, new int[]{4, 5});
-        MtxMatrix result = MtxMatrix.pow(original, 1);
-        result.setValueAt(0, 0, 9);
-        assertEquals(2, original.getValueAt(0, 0));
-    }
+        @Test
+        public void testPow_oddAndEvenExponents() {
+            MtxMatrix m = new MtxMatrix(new int[]{1, 1}, new int[]{1, 0});
+            assertEquals(new MtxMatrix(new int[]{3, 2}, new int[]{2, 1}), MtxMatrix.pow(m, 3));
+            assertEquals(new MtxMatrix(new int[]{5, 3}, new int[]{3, 2}), MtxMatrix.pow(m, 4));
+            m.pow(5);
+            assertEquals(new MtxMatrix(new int[]{8, 5}, new int[]{5, 3}), m);
+        }
 
-    @Test
-    public void testPow_negativePower_throwsException() {
-        assertThrows(IllegalArgumentException.class, () -> mtxMatrix.pow(-1));
-        assertThrows(IllegalArgumentException.class, () -> MtxMatrix.pow(mtxMatrix, -1));
-    }
+        @Test
+        public void testPow_oneReturnsIndependentCopy() {
+            MtxMatrix original = new MtxMatrix(new int[]{2, 3}, new int[]{4, 5});
+            MtxMatrix result = MtxMatrix.pow(original, 1);
+            result.setValueAt(0, 0, 9);
+            assertEquals(2, original.getValueAt(0, 0));
+        }
 
-    @Test
-    public void testPow_nonSquare_throwsException() {
-        MtxMatrix nonSquare = new MtxMatrix(2, 3);
-        assertThrows(IllegalArgumentException.class, () -> nonSquare.pow(2));
-        assertThrows(IllegalArgumentException.class, () -> MtxMatrix.pow(nonSquare, 2));
+        @Test
+        public void testPow_negativePower_throwsException() {
+            assertThrows(IllegalArgumentException.class, () -> mtxMatrix.pow(-1));
+            assertThrows(IllegalArgumentException.class, () -> MtxMatrix.pow(mtxMatrix, -1));
+        }
+
+        @Test
+        public void testPow_nonSquare_throwsException() {
+            MtxMatrix nonSquare = new MtxMatrix(2, 3);
+            assertThrows(IllegalArgumentException.class, () -> nonSquare.pow(2));
+            assertThrows(IllegalArgumentException.class, () -> MtxMatrix.pow(nonSquare, 2));
+        }
     }
 
     @Nested
@@ -804,70 +808,77 @@ public class MtxMatrixTest {
         assertEquals(String.format(MtxMatrix.ERROR_DIFFERING_COLS, "multiply"), columnException.getMessage());
     }
 
-    @Test
-    public void testMap_returnsTransformedCopy() {
-        MtxMatrix mapped = mtxMatrix.map(value -> value * 2);
+    @Nested
+    public class MapTests {
 
-        assertEquals(new MtxMatrix(
-                new int[]{2, 4, 6},
-                new int[]{8, 10, 12},
-                new int[]{14, 16, 18}
-        ), mapped);
-        assertEquals(1, mtxMatrix.getValueAt(0, 0));
+        @Test
+        public void testMap_returnsTransformedCopy() {
+            MtxMatrix mapped = mtxMatrix.map(value -> value * 2);
+
+            assertEquals(new MtxMatrix(
+                    new int[]{2, 4, 6},
+                    new int[]{8, 10, 12},
+                    new int[]{14, 16, 18}
+            ), mapped);
+            assertEquals(1, mtxMatrix.getValueAt(0, 0));
+        }
+
+        @Test
+        public void testMap_nullOperator() {
+            NullPointerException exception = assertThrows(NullPointerException.class, () -> mtxMatrix.map(null));
+            assertEquals("operator", exception.getMessage());
+            assertThrows(NullPointerException.class, () -> new MtxMatrix(0, 0).map(null));
+        }
     }
 
-    @Test
-    public void testMap_nullOperator() {
-        NullPointerException exception = assertThrows(NullPointerException.class, () -> mtxMatrix.map(null));
-        assertEquals("operator", exception.getMessage());
-        assertThrows(NullPointerException.class, () -> new MtxMatrix(0, 0).map(null));
-    }
+    @Nested
+    public class DotProductTests {
+        @Test
+        public void testDotProduct() {
+            MtxMatrix m1 = new MtxMatrix(
+                    new int[]{1,2,3},
+                    new int[]{4,5,6}
+            );
+            MtxMatrix m2 = new MtxMatrix(
+                    new int[]{7,8},
+                    new int[]{9,10},
+                    new int[]{11,12}
+            );
 
-    @Test
-    public void testDotProduct() {
-        MtxMatrix m1 = new MtxMatrix(
-                new int[]{1,2,3},
-                new int[]{4,5,6}
-        );
-        MtxMatrix m2 = new MtxMatrix(
-                new int[]{7,8},
-                new int[]{9,10},
-                new int[]{11,12}
-        );
+            MtxMatrix expectedProduct = new MtxMatrix(
+                    new int[]{58,64},
+                    new int[]{139,154}
+            );
+            MtxMatrix realProduct = MtxMatrix.dotProduct(m1, m2);
 
-        MtxMatrix expectedProduct = new MtxMatrix(
-                new int[]{58,64},
-                new int[]{139,154}
-        );
-        MtxMatrix realProduct = MtxMatrix.dotProduct(m1, m2);
+            assertEquals(expectedProduct, realProduct);
+        }
 
-        assertEquals(expectedProduct, realProduct);
-    }
+        @Test
+        public void testDotProduct_differingRowsAndColumns() {
+            IllegalArgumentException iae = assertThrows(IllegalArgumentException.class, () -> MtxMatrix.dotProduct(
+                    new MtxMatrix(2, 4),
+                    new MtxMatrix(3, 3)
+            ));
+            assertEquals(String.format(MtxMatrix.ERROR_DIFFERING_ROWS_COLS, 4, 3), iae.getMessage());
+        }
 
-    @Test
-    public void testDotProduct_differingRowsAndColumns() {
-        IllegalArgumentException iae = assertThrows(IllegalArgumentException.class, () -> MtxMatrix.dotProduct(
-                new MtxMatrix(2, 4),
-                new MtxMatrix(3, 3)
-        ));
-        assertEquals(String.format(MtxMatrix.ERROR_DIFFERING_ROWS_COLS, 4, 3), iae.getMessage());
-    }
+        @Test
+        public void testDotProduct_emptyDimensions() {
+            assertEquals(new MtxMatrix(2, 3), MtxMatrix.dotProduct(new MtxMatrix(2, 0), new MtxMatrix(0, 3)));
+            assertEquals(new MtxMatrix(0, 4), MtxMatrix.dotProduct(new MtxMatrix(0, 2), new MtxMatrix(2, 4)));
+            assertEquals(new MtxMatrix(2, 0), MtxMatrix.dotProduct(new MtxMatrix(2, 3), new MtxMatrix(3, 0)));
+        }
 
-    @Test
-    public void testDotProduct_emptyDimensions() {
-        assertEquals(new MtxMatrix(2, 3), MtxMatrix.dotProduct(new MtxMatrix(2, 0), new MtxMatrix(0, 3)));
-        assertEquals(new MtxMatrix(0, 4), MtxMatrix.dotProduct(new MtxMatrix(0, 2), new MtxMatrix(2, 4)));
-        assertEquals(new MtxMatrix(2, 0), MtxMatrix.dotProduct(new MtxMatrix(2, 3), new MtxMatrix(3, 0)));
-    }
+        @Test
+        public void testDotProduct_negativeValuesAndOverflow() {
+            MtxMatrix left = new MtxMatrix(new int[]{Integer.MAX_VALUE, -2});
+            MtxMatrix right = new MtxMatrix(new int[]{2, 1}, new int[]{3, -4});
 
-    @Test
-    public void testDotProduct_negativeValuesAndOverflow() {
-        MtxMatrix left = new MtxMatrix(new int[]{Integer.MAX_VALUE, -2});
-        MtxMatrix right = new MtxMatrix(new int[]{2, 1}, new int[]{3, -4});
-
-        assertEquals(new MtxMatrix(new int[]{-8, Integer.MIN_VALUE + 7}), MtxMatrix.dotProduct(left, right));
-        assertEquals(new MtxMatrix(new int[]{Integer.MAX_VALUE, -2}), left);
-        assertEquals(new MtxMatrix(new int[]{2, 1}, new int[]{3, -4}), right);
+            assertEquals(new MtxMatrix(new int[]{-8, Integer.MIN_VALUE + 7}), MtxMatrix.dotProduct(left, right));
+            assertEquals(new MtxMatrix(new int[]{Integer.MAX_VALUE, -2}), left);
+            assertEquals(new MtxMatrix(new int[]{2, 1}, new int[]{3, -4}), right);
+        }
     }
 
     @Test
@@ -1209,78 +1220,83 @@ public class MtxMatrixTest {
         assertEquals(9, result.getValueAt(1, 1));
     }
 
-    @Test
-    public void testDeterminant() {
-        assertEquals(1, new MtxMatrix().determinant());
-        assertEquals(1, new MtxMatrix(new int[]{1}).determinant());
-        assertEquals(-2, new MtxMatrix(
-                new int[]{1, 2},
-                new int[]{3, 4}
-        ).determinant());
-        assertEquals(-306, new MtxMatrix(
-                new int[]{6, 1, 1},
-                new int[]{4, -2, 5},
-                new int[]{2, 8, 7}
-        ).determinant());
-        assertEquals(-306, MtxMatrix.determinant(new MtxMatrix(
-                new int[]{6, 1, 1},
-                new int[]{4, -2, 5},
-                new int[]{2, 8, 7}
-        )));
+    @Nested
+    public class DeterminantTests {
+
+        @Test
+        public void testDeterminant() {
+            assertEquals(1, new MtxMatrix().determinant());
+            assertEquals(1, new MtxMatrix(new int[]{1}).determinant());
+            assertEquals(-2, new MtxMatrix(
+                    new int[]{1, 2},
+                    new int[]{3, 4}
+            ).determinant());
+            assertEquals(-306, new MtxMatrix(
+                    new int[]{6, 1, 1},
+                    new int[]{4, -2, 5},
+                    new int[]{2, 8, 7}
+            ).determinant());
+            assertEquals(-306, MtxMatrix.determinant(new MtxMatrix(
+                    new int[]{6, 1, 1},
+                    new int[]{4, -2, 5},
+                    new int[]{2, 8, 7}
+            )));
+        }
+
+        @Test
+        public void testDeterminant_nonSquare() {
+            MtxMatrix nonSquare = new MtxMatrix(2, 3);
+            IllegalArgumentException iae = assertThrows(IllegalArgumentException.class, nonSquare::determinant);
+            assertEquals(MtxMatrix.ERROR_NOT_SQUARE, iae.getMessage());
+
+            IllegalArgumentException iaeStatic = assertThrows(IllegalArgumentException.class, () -> MtxMatrix.determinant(nonSquare));
+            assertEquals(MtxMatrix.ERROR_NOT_SQUARE, iaeStatic.getMessage());
+        }
+
+        @Test
+        public void testDeterminant_pivotSwapsAndSingularMatrices() {
+            MtxMatrix firstPivot = new MtxMatrix(
+                    new int[]{0, 1, 0},
+                    new int[]{1, 0, 0},
+                    new int[]{0, 0, 2}
+            );
+            assertEquals(-2, firstPivot.determinant());
+            assertEquals(new MtxMatrix(
+                    new int[]{0, 1, 0},
+                    new int[]{1, 0, 0},
+                    new int[]{0, 0, 2}
+            ), firstPivot);
+            assertEquals(-1, new MtxMatrix(
+                    new int[]{1, 1, 0},
+                    new int[]{1, 1, 1},
+                    new int[]{0, 1, 1}
+            ).determinant());
+            assertEquals(-1, new MtxMatrix(
+                    new int[]{0, 1, 0, 0},
+                    new int[]{0, 0, 1, 0},
+                    new int[]{0, 0, 0, 1},
+                    new int[]{1, 0, 0, 0}
+            ).determinant());
+            assertEquals(0, new MtxMatrix(
+                    new int[]{1, 2, 3},
+                    new int[]{2, 4, 6},
+                    new int[]{3, 6, 9}
+            ).determinant());
+        }
+
+        @Test
+        public void testDeterminant_largeIntermediateValues() {
+            assertEquals(1, new MtxMatrix(
+                    new int[]{50000, 50001, 0},
+                    new int[]{49999, 50000, 0},
+                    new int[]{0, 0, 1}
+            ).determinant());
+            assertEquals(0, new MtxMatrix(
+                    new int[]{65536, 0, 0},
+                    new int[]{0, 65536, 0},
+                    new int[]{0, 0, 1}
+            ).determinant());
+        }
     }
 
-    @Test
-    public void testDeterminant_nonSquare() {
-        MtxMatrix nonSquare = new MtxMatrix(2, 3);
-        IllegalArgumentException iae = assertThrows(IllegalArgumentException.class, nonSquare::determinant);
-        assertEquals(MtxMatrix.ERROR_NOT_SQUARE, iae.getMessage());
-
-        IllegalArgumentException iaeStatic = assertThrows(IllegalArgumentException.class, () -> MtxMatrix.determinant(nonSquare));
-        assertEquals(MtxMatrix.ERROR_NOT_SQUARE, iaeStatic.getMessage());
-    }
-
-    @Test
-    public void testDeterminant_pivotSwapsAndSingularMatrices() {
-        MtxMatrix firstPivot = new MtxMatrix(
-                new int[]{0, 1, 0},
-                new int[]{1, 0, 0},
-                new int[]{0, 0, 2}
-        );
-        assertEquals(-2, firstPivot.determinant());
-        assertEquals(new MtxMatrix(
-                new int[]{0, 1, 0},
-                new int[]{1, 0, 0},
-                new int[]{0, 0, 2}
-        ), firstPivot);
-        assertEquals(-1, new MtxMatrix(
-                new int[]{1, 1, 0},
-                new int[]{1, 1, 1},
-                new int[]{0, 1, 1}
-        ).determinant());
-        assertEquals(-1, new MtxMatrix(
-                new int[]{0, 1, 0, 0},
-                new int[]{0, 0, 1, 0},
-                new int[]{0, 0, 0, 1},
-                new int[]{1, 0, 0, 0}
-        ).determinant());
-        assertEquals(0, new MtxMatrix(
-                new int[]{1, 2, 3},
-                new int[]{2, 4, 6},
-                new int[]{3, 6, 9}
-        ).determinant());
-    }
-
-    @Test
-    public void testDeterminant_largeIntermediateValues() {
-        assertEquals(1, new MtxMatrix(
-                new int[]{50000, 50001, 0},
-                new int[]{49999, 50000, 0},
-                new int[]{0, 0, 1}
-        ).determinant());
-        assertEquals(0, new MtxMatrix(
-                new int[]{65536, 0, 0},
-                new int[]{0, 65536, 0},
-                new int[]{0, 0, 1}
-        ).determinant());
-    }
 }
