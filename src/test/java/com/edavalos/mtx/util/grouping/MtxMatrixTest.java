@@ -336,6 +336,37 @@ public class MtxMatrixTest {
     }
 
     @Test
+    public void testPow_zeroAndOneInPlace() {
+        MtxMatrix m = new MtxMatrix(new int[]{2, 3}, new int[]{4, 5});
+        m.pow(1);
+        assertEquals(new MtxMatrix(new int[]{2, 3}, new int[]{4, 5}), m);
+        m.pow(0);
+        assertEquals(new MtxMatrix(new int[]{1, 0}, new int[]{0, 1}), m);
+
+        MtxMatrix empty = new MtxMatrix(0, 0);
+        empty.pow(0);
+        empty.pow(1);
+        assertEquals(new MtxMatrix(0, 0), empty);
+    }
+
+    @Test
+    public void testPow_oddAndEvenExponents() {
+        MtxMatrix m = new MtxMatrix(new int[]{1, 1}, new int[]{1, 0});
+        assertEquals(new MtxMatrix(new int[]{3, 2}, new int[]{2, 1}), MtxMatrix.pow(m, 3));
+        assertEquals(new MtxMatrix(new int[]{5, 3}, new int[]{3, 2}), MtxMatrix.pow(m, 4));
+        m.pow(5);
+        assertEquals(new MtxMatrix(new int[]{8, 5}, new int[]{5, 3}), m);
+    }
+
+    @Test
+    public void testPow_oneReturnsIndependentCopy() {
+        MtxMatrix original = new MtxMatrix(new int[]{2, 3}, new int[]{4, 5});
+        MtxMatrix result = MtxMatrix.pow(original, 1);
+        result.setValueAt(0, 0, 9);
+        assertEquals(2, original.getValueAt(0, 0));
+    }
+
+    @Test
     public void testPow_negativePower_throwsException() {
         assertThrows(IllegalArgumentException.class, () -> mtxMatrix.pow(-1));
         assertThrows(IllegalArgumentException.class, () -> MtxMatrix.pow(mtxMatrix, -1));
