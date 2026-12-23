@@ -1190,4 +1190,49 @@ public class MtxMatrixTest {
         IllegalArgumentException iaeStatic = assertThrows(IllegalArgumentException.class, () -> MtxMatrix.determinant(nonSquare));
         assertEquals(MtxMatrix.ERROR_NOT_SQUARE, iaeStatic.getMessage());
     }
+
+    @Test
+    public void testDeterminant_pivotSwapsAndSingularMatrices() {
+        MtxMatrix firstPivot = new MtxMatrix(
+                new int[]{0, 1, 0},
+                new int[]{1, 0, 0},
+                new int[]{0, 0, 2}
+        );
+        assertEquals(-2, firstPivot.determinant());
+        assertEquals(new MtxMatrix(
+                new int[]{0, 1, 0},
+                new int[]{1, 0, 0},
+                new int[]{0, 0, 2}
+        ), firstPivot);
+        assertEquals(-1, new MtxMatrix(
+                new int[]{1, 1, 0},
+                new int[]{1, 1, 1},
+                new int[]{0, 1, 1}
+        ).determinant());
+        assertEquals(-1, new MtxMatrix(
+                new int[]{0, 1, 0, 0},
+                new int[]{0, 0, 1, 0},
+                new int[]{0, 0, 0, 1},
+                new int[]{1, 0, 0, 0}
+        ).determinant());
+        assertEquals(0, new MtxMatrix(
+                new int[]{1, 2, 3},
+                new int[]{2, 4, 6},
+                new int[]{3, 6, 9}
+        ).determinant());
+    }
+
+    @Test
+    public void testDeterminant_largeIntermediateValues() {
+        assertEquals(1, new MtxMatrix(
+                new int[]{50000, 50001, 0},
+                new int[]{49999, 50000, 0},
+                new int[]{0, 0, 1}
+        ).determinant());
+        assertEquals(0, new MtxMatrix(
+                new int[]{65536, 0, 0},
+                new int[]{0, 65536, 0},
+                new int[]{0, 0, 1}
+        ).determinant());
+    }
 }
