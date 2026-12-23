@@ -578,12 +578,46 @@ public class MtxMatrix implements Cloneable {
             return this.matrix[0][0] * this.matrix[1][1] - this.matrix[0][1] * this.matrix[1][0];
         }
 
-        int det = 0;
-        for (int c = 0; c < this.cols; c++) {
-            int sign = (c % 2 == 0) ? 1 : -1;
-            det += sign * this.matrix[0][c] * this.minor(0, c).determinant();
+        int n = this.rows;
+        BigInteger[][] values = new BigInteger[n][n];
+        for (int r = 0; r < n; r++) {
+            for (int c = 0; c < n; c++) {
+                values[r][c] = BigInteger.valueOf(this.matrix[r][c]);
+            }
         }
-        return det;
+
+        // Bareiss elimination keeps intermediate values integral.
+        BigInteger previousPivot = BigInteger.ONE;
+        boolean negate = false;
+        for (int k = 0; k < n - 1; k++) {
+            if (values[k][k].signum() == 0) {
+                int pivotRow = k + 1;
+                while (pivotRow < n && values[pivotRow][k].signum() == 0) {
+                    pivotRow++;
+                }
+                if (pivotRow == n) {
+                    return 0;
+                }
+                BigInteger[] temp = values[k];
+                values[k] = values[pivotRow];
+                values[pivotRow] = temp;
+                negate = !negate;
+            }
+
+            BigInteger pivot = values[k][k];
+            for (int r = k + 1; r < n; r++) {
+                for (int c = k + 1; c < n; c++) {
+                    values[r][c] = values[r][c].multiply(pivot)
+                            .subtract(values[r][k].multiply(values[k][c]))
+                            .divide(previousPivot);
+                }
+                values[r][k] = BigInteger.ZERO;
+            }
+            previousPivot = pivot;
+        }
+
+        BigInteger determinant = values[n - 1][n - 1];
+        return (negate ? determinant.negate() : determinant).intValue();
     }
 
 
