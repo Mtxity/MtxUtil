@@ -823,6 +823,23 @@ public class MtxMatrixTest {
     }
 
     @Test
+    public void testDotProduct_emptyDimensions() {
+        assertEquals(new MtxMatrix(2, 3), MtxMatrix.dotProduct(new MtxMatrix(2, 0), new MtxMatrix(0, 3)));
+        assertEquals(new MtxMatrix(0, 4), MtxMatrix.dotProduct(new MtxMatrix(0, 2), new MtxMatrix(2, 4)));
+        assertEquals(new MtxMatrix(2, 0), MtxMatrix.dotProduct(new MtxMatrix(2, 3), new MtxMatrix(3, 0)));
+    }
+
+    @Test
+    public void testDotProduct_negativeValuesAndOverflow() {
+        MtxMatrix left = new MtxMatrix(new int[]{Integer.MAX_VALUE, -2});
+        MtxMatrix right = new MtxMatrix(new int[]{2, 1}, new int[]{3, -4});
+
+        assertEquals(new MtxMatrix(new int[]{-8, Integer.MIN_VALUE + 7}), MtxMatrix.dotProduct(left, right));
+        assertEquals(new MtxMatrix(new int[]{Integer.MAX_VALUE, -2}), left);
+        assertEquals(new MtxMatrix(new int[]{2, 1}, new int[]{3, -4}), right);
+    }
+
+    @Test
     public void testGetIdentityMatrix() {
         MtxMatrix i1 = new MtxMatrix(
                 new int[]{1}
