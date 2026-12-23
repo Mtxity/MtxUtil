@@ -5,7 +5,6 @@ import com.edavalos.mtx.util.string.MtxStringUtil;
 
 import java.math.BigInteger;
 import java.util.HashMap;
-import java.util.Objects;
 import java.util.function.IntUnaryOperator;
 import java.util.regex.Pattern;
 
@@ -278,7 +277,9 @@ public class MtxMatrix implements Cloneable {
     }
 
     public MtxMatrix map(IntUnaryOperator operator) {
-        Objects.requireNonNull(operator, "operator");
+        if (operator == null) {
+            throw new NullPointerException("operator");
+        }
         MtxMatrix mapped = new MtxMatrix(this.rows, this.cols);
         for (int r = 0; r < this.rows; r++) {
             for (int c = 0; c < this.cols; c++) {
