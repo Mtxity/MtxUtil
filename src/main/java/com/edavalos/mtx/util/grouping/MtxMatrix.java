@@ -4,6 +4,7 @@ import com.edavalos.mtx.util.math.MtxMath;
 import com.edavalos.mtx.util.string.MtxStringUtil;
 
 import java.math.BigInteger;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.function.IntUnaryOperator;
 import java.util.regex.Pattern;
@@ -658,11 +659,14 @@ public class MtxMatrix implements Cloneable {
             throw new IllegalArgumentException("Matrix power must be non-negative!");
         }
         if (n == 0) {
-            MtxMatrix I = new MtxMatrix(this.rows, this.rows);
             for (int i = 0; i < this.rows; i++) {
-                I.setValueAt(i, i, 1);
+                Arrays.fill(this.matrix[i], 0);
+                this.matrix[i][i] = 1;
             }
-            MtxMath.twoDimensionArrayCopy(I.matrix, this.matrix);
+            return;
+        }
+        if (n == 1) {
+            return;
         }
 
         MtxMatrix result = new MtxMatrix(this.rows, this.rows);
@@ -676,8 +680,10 @@ public class MtxMatrix implements Cloneable {
             if (exp % 2 == 1) {
                 result = dotProduct(result, base);
             }
-            base = dotProduct(base, base);
             exp /= 2;
+            if (exp > 0) {
+                base = dotProduct(base, base);
+            }
         }
         MtxMath.twoDimensionArrayCopy(result.matrix, this.matrix);
     }
