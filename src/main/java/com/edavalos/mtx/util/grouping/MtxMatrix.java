@@ -454,16 +454,14 @@ public class MtxMatrix implements Cloneable {
             return false;
         }
         int n = this.rows;
-        BigInteger[][] values = new BigInteger[n][n];
         for (int r = 0; r < n; r++) {
             for (int c = 0; c < n; c++) {
-                values[r][c] = BigInteger.valueOf(this.matrix[r][c]);
-            }
-        }
-        BigInteger[][] squared = multiplyBigIntegerMatrices(values, values);
-        for (int r = 0; r < n; r++) {
-            for (int c = 0; c < n; c++) {
-                if (!squared[r][c].equals(values[r][c])) {
+                BigInteger sum = BigInteger.ZERO;
+                for (int k = 0; k < n; k++) {
+                    long product = (long) this.matrix[r][k] * this.matrix[k][c];
+                    sum = sum.add(BigInteger.valueOf(product));
+                }
+                if (!sum.equals(BigInteger.valueOf(this.matrix[r][c]))) {
                     return false;
                 }
             }
